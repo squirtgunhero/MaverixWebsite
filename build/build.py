@@ -246,10 +246,13 @@ AUD_STYLE = '''<style>
 .why{background:var(--black)}
 .why .cta{margin-top:clamp(40px,5vw,72px)}
 .forYou .note{margin:clamp(40px,5vw,72px) 0 0;display:flex;gap:20px;align-items:center;font-size:clamp(18px,1.55vw,22px);color:rgba(239,237,235,.6)}
-.bigword{position:absolute;right:calc(-1 * var(--pad));bottom:-0.16em;margin:0;font-weight:500;font-size:clamp(120px,24vw,360px);line-height:.8;letter-spacing:-.06em;color:rgba(168,51,59,.14);pointer-events:none;white-space:nowrap}
+/* the audience word: outlined, sized to the content width, sitting on the hero floor */
+.bigword{position:absolute;left:var(--pad);bottom:0;z-index:0;margin:0;font-weight:500;font-size:clamp(96px,21vw,300px);line-height:.8;letter-spacing:-.045em;white-space:nowrap;color:transparent;-webkit-text-stroke:1px rgba(217,106,113,.5);transform:translateY(12%);pointer-events:none;user-select:none}
+.pageHero:has(.bigword){padding-bottom:var(--floor,clamp(120px,18vw,260px))}
+.pageHero:has(.bigword) .cue{display:none}
 .pageHero .inner{z-index:1}
 .pageHero h1{font-size:clamp(44px,7vw,104px);max-width:17ch}
-@media (max-width:820px){.bigword{display:none}}
+@media (max-width:820px){.bigword{-webkit-text-stroke-width:.75px}}
 </style>'''
 
 def audience(slug, word, sub_a, sub_b, hero_body, hero_cta, problem, svc, why, forYou, conn, extra_after_hero=''):

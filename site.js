@@ -16,7 +16,17 @@ const draw = (svg, p) => $$('path', svg).forEach((path) => { path.style.strokeDa
 
 /* connector geometry */
 const conns = $$('svg.conn[data-geo]');
+/* audience word: fit it to the content width and give the hero copy room above it */
+function fitBig() {
+  $$('.bigword').forEach((el) => {
+    const hero = el.parentElement, cs = getComputedStyle(hero), w = hero.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+    el.style.fontSize = '100px'; const nat = el.getBoundingClientRect().width;
+    const fs = 100 * w / nat; el.style.fontSize = fs.toFixed(2) + 'px';
+    hero.style.setProperty('--floor', Math.round(fs * .66 + (innerWidth > 820 ? 56 : 36)) + 'px');
+  });
+}
 function layout() {
+  fitBig();
   conns.forEach((s) => {
     const sec = s.parentElement, W = sec.clientWidth, H = sec.clientHeight, ps = $$('path', s), g = s.dataset.geo;
     s.setAttribute('viewBox', `0 0 ${W} ${H}`);
