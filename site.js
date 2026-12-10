@@ -20,7 +20,7 @@ const conns = $$('svg.conn[data-geo]');
 function fitBig() {
   $$('.bigword').forEach((el) => {
     const hero = el.parentElement, cs = getComputedStyle(hero), w = hero.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
-    el.style.fontSize = '100px'; const nat = el.getBoundingClientRect().width;
+    el.style.fontSize = '100px'; const rg = document.createRange(); rg.selectNodeContents(el); const nat = rg.getBoundingClientRect().width;
     const fs = 100 * w / nat; el.style.fontSize = fs.toFixed(2) + 'px';
     hero.style.setProperty('--floor', Math.round(fs * .66 + (innerWidth > 820 ? 72 : 48)) + 'px');
   });
