@@ -52,7 +52,19 @@ function layout() {
       const b = offs($(s.dataset.target, sec), sec), px = b.x + b.w / 2, py = b.y + b.h / 2;
       const W2 = W, H2 = H, yMax = H2 - 8;
       const ray = (side, sl) => { const ex = side < 0 ? 0 : W2, dx = Math.abs(px - ex); let ey = py + dx * sl, x0 = ex; if (ey > yMax) { x0 = px + side * (yMax - py) / sl; ey = yMax; } return `M${x0.toFixed(1)},${ey.toFixed(1)} L${px.toFixed(1)},${py.toFixed(1)}`; };
-      ps[0].setAttribute('d', ray(-1, .3)); ps[1].setAttribute('d', ray(1, .3)); ps[2].setAttribute('d', ray(-1, .12)); ps[3].setAttribute('d', ray(1, .12));
+      // one pair of rays, faint at the edges and strongest at the button
+      [[-1, 0], [1, 1]].forEach(([side, i]) => {
+        const d = ray(side, .3), m = d.match(/M([\d.-]+),([\d.-]+) L([\d.-]+),([\d.-]+)/);
+        ps[i].setAttribute('d', d);
+        const ns = 'http://www.w3.org/2000/svg', id = 'fade' + Math.random().toString(36).slice(2, 8);
+        let defs = s.querySelector('defs'); if (!defs) { defs = document.createElementNS(ns, 'defs'); s.prepend(defs); }
+        const old = ps[i].dataset.grad && s.querySelector('#' + ps[i].dataset.grad); if (old) old.remove();
+        const g = document.createElementNS(ns, 'linearGradient'); g.id = id; g.setAttribute('gradientUnits', 'userSpaceOnUse');
+        g.setAttribute('x1', m[1]); g.setAttribute('y1', m[2]); g.setAttribute('x2', m[3]); g.setAttribute('y2', m[4]);
+        g.innerHTML = '<stop offset="0" stop-color="#A8333B" stop-opacity="0"/><stop offset=".55" stop-color="#A8333B" stop-opacity=".55"/><stop offset="1" stop-color="#A8333B" stop-opacity="1"/>';
+        defs.appendChild(g); ps[i].dataset.grad = id; ps[i].style.stroke = `url(#${id})`;
+      });
+      ps[2].setAttribute('d', 'M0,0'); ps[3].setAttribute('d', 'M0,0');
     }
     if (g === 'meet') { // page hero: three lines arrive from different edges and meet at one point
       const mx = W * (W > 820 ? .74 : .7), my = H * (W > 820 ? .34 : .26);

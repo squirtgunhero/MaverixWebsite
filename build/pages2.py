@@ -189,7 +189,7 @@ how_body = LIST_STYLE + hero('Insights', 'How we see it.', 'What&rsquo;s actuall
     <ul class="press">{press_html}</ul>
   </div>
 </section>
-''' + connect('Start the', 'conversation.', 'Ready to grow? Let&rsquo;s talk to see if we can help.')
+''' + connect('Ready to grow?', 'Let&rsquo;s talk to see if we can help.', '')
 
 blog_body = LIST_STYLE + hero('Blog', 'If you know,', 'you know.', 'Deep dives and hot takes from the MAVERIX team and friends.', '', 'Subscribe on LinkedIn', href='https://www.linkedin.com/company/maverix-advisory-group/posts/') + f'''
 <section class="band" style="background:var(--black)">
@@ -199,7 +199,7 @@ blog_body = LIST_STYLE + hero('Blog', 'If you know,', 'you know.', 'Deep dives a
   </div>
 </section>
 <script>{{const bs=[...document.querySelectorAll('.chips button')],ps=[...document.querySelectorAll('#posts li')];bs.forEach(b=>b.addEventListener('click',()=>{{bs.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));const f=b.dataset.f;ps.forEach(p=>{{p.hidden=!(f==='all'||p.dataset.kind===f)}});}}));}}</script>
-''' + connect('Start the', 'conversation.', '')
+''' + connect('Ready to grow?', 'Let&rsquo;s talk to see if we can help.', '')
 
 ART_STYLE = '''<style>
 .artHead{position:relative;padding:clamp(150px,18vw,220px) var(--pad) clamp(56px,7vw,96px);background:radial-gradient(80% 90% at 70% 0%,#3a1512 0%,var(--ox) 45%,var(--black) 100%);overflow:clip}
@@ -261,7 +261,7 @@ article_body = ART_STYLE + f'''<div class="prog" id="prog" aria-hidden="true"></
   <a href="{LIVE}/blog/blog-deep-dive-the-myth-of-the-answer"><span>Next</span><b>The Myth of the Answer</b></a>
 </nav>
 <script>{{const p=document.getElementById('prog'),a=document.querySelector('.article');const f=()=>{{const r=a.getBoundingClientRect(),t=Math.min(1,Math.max(0,-r.top/(r.height-innerHeight)));p.style.width=(t*100)+'%'}};addEventListener('scroll',f,{{passive:true}});f();}}</script>
-''' + connect('Start the', 'conversation.', '')
+''' + connect('Ready to grow?', 'Let&rsquo;s talk to see if we can help.', '')
 
 # ---------------------------------------------------------------- Connect
 CONNECT_STYLE = '''<style>
@@ -379,7 +379,7 @@ kit_body = KIT_STYLE + hero('Brand kit', 'Need our brand assets?', 'No problem.'
   </div>
 </section>
 <script>{{document.querySelectorAll('#sw button').forEach(b=>b.addEventListener('click',async()=>{{const c=b.querySelector('.cp');try{{await navigator.clipboard.writeText(b.dataset.hex);c.textContent='Copied '+b.dataset.hex;}}catch(e){{c.textContent=b.dataset.hex;}}setTimeout(()=>{{c.textContent='Copy hex';}},1800);}}));}}</script>
-''' + connect('Start the', 'conversation.', '')
+''' + connect('Ready to grow?', 'Let&rsquo;s talk to see if we can help.', '')
 
 pages.update({
     'about.html': ('about', 'About | MAVERIX', 'The MAVERIX About page: how the firm operates, six beliefs, the team of operators with bios, a track record band, and the advisory board. Dark oxblood editorial design with crimson accents.', about_body),
