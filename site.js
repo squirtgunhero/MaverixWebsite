@@ -82,14 +82,23 @@ $$('svg.conn[data-draw=load]').forEach((s) => { $$('path', s).forEach((p, i) => 
 const together = $('#together');
 let tg = null;
 function layoutTogether() {
-  const svg = $('svg', together), W = together.clientWidth, H = innerHeight, wide = W > 820;
+  const svg = $('svg', together), W = together.clientWidth, H = $('.pin', together).clientHeight, wide = W > 820;
   svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
-  const x0 = wide ? W * .5 : 0, mx = wide ? W * .82 : W * .78, my = wide ? H * .5 : H * .2;
-  const ys = wide ? [H * .26, H * .5, H * .74] : [H * .1, H * .2, H * .3];
   const ls = $$('path[data-l]', svg), merged = $('path[data-m]', svg), tx = $$('text', svg);
-  ls.forEach((p, i) => p.setAttribute('d', `M${x0},${ys[i]} C${x0 + (mx - x0) * .55},${ys[i]} ${x0 + (mx - x0) * .6},${my} ${mx},${my}`));
-  merged.setAttribute('d', `M${mx},${my} L${W},${my}`);
-  tx.forEach((t, i) => { t.setAttribute('x', x0 + (wide ? 0 : 20)); t.setAttribute('y', ys[i] - 12); });
+  if (wide) {
+    const x0 = W * .5, mx = W * .82, my = H * .5, ys = [H * .26, H * .5, H * .74];
+    ls.forEach((p, i) => p.setAttribute('d', `M${x0},${ys[i]} C${x0 + (mx - x0) * .55},${ys[i]} ${x0 + (mx - x0) * .6},${my} ${mx},${my}`));
+    merged.setAttribute('d', `M${mx},${my} L${W},${my}`);
+    tx.forEach((t, i) => { t.setAttribute('x', x0); t.setAttribute('y', ys[i] - 12); });
+  } else {
+    // phones: each line starts just after its label and all three meet at one point on the right
+    const pad = (parseFloat(getComputedStyle($('.pin', together)).paddingLeft) || 0) + (parseFloat(getComputedStyle($('.inner', together)).paddingLeft) || 0) || 20;
+    const ys = [H * .12, H * .2, H * .28], my = ys[1], mx = W - pad - 36;
+    tx.forEach((t, i) => { t.setAttribute('x', pad); t.setAttribute('y', ys[i] + 4); });
+    ls.forEach((p, i) => { const sx = pad + tx[i].getComputedTextLength() + 14;
+      p.setAttribute('d', `M${sx},${ys[i]} C${sx + (mx - sx) * .5},${ys[i]} ${sx + (mx - sx) * .55},${my} ${mx},${my}`); });
+    merged.setAttribute('d', `M${mx},${my} L${W},${my}`);
+  }
   tg = { ls, merged, tx };
 }
 
@@ -132,8 +141,9 @@ function update() {
   }
   if (tr) {
     const p = still ? 1 : cl(-tr.top / (tr.height - vh));
-    tg.ls.forEach((l, i) => set(l, 'strokeDashoffset', (1 - eIO((p - i * .08) / .45)).toFixed(3)));
-    tg.tx.forEach((t, i) => set(t, 'opacity', eIO((p - i * .08) / .15).toFixed(3)));
+    const lag = innerWidth > 820 ? .08 : 0;
+    tg.ls.forEach((l, i) => set(l, 'strokeDashoffset', (1 - eIO((p - i * lag) / .45)).toFixed(3)));
+    tg.tx.forEach((t, i) => set(t, 'opacity', eIO((p - i * lag) / .15).toFixed(3)));
     set(tg.merged, 'strokeDashoffset', (1 - eIO((p - .55) / .2)).toFixed(3));
     tgEls.st.forEach((el, i) => set(el, 'opacity', (.12 + .88 * eIO((p - .08 - i * .14) / .12)).toFixed(3)));
     const f = eIO((p - .72) / .12); set(tgEls.fin, 'opacity', f.toFixed(3)); set(tgEls.fin, 'transform', `translate3d(0,${((1 - f) * 18).toFixed(1)}px,0)`);
