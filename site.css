@@ -150,3 +150,5 @@ a{color:inherit}
 h1,h2,h3,.h2,.giant,.big,.lead,blockquote,dt{text-wrap:balance}
 p,li,dd,figcaption,.t,.st,.final{text-wrap:pretty}
 div.cta{margin-top:clamp(28px,3vw,40px)}
+/* the levers line only makes sense when the words alternate sides */
+@media (max-width:1100px){svg.conn[data-geo=thru]{display:none}}

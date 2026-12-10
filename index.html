@@ -38,6 +38,7 @@ a{color:inherit}
 h1,h2,h3,.h2,.giant,.big,.lead,blockquote,dt{text-wrap:balance}
 p,li,dd,figcaption,.t,.st,.final{text-wrap:pretty}
 div.cta{margin-top:clamp(28px,3vw,40px)}
+@media (max-width:1100px){svg.conn[data-conn=levers]{display:none}}
 .label{display:flex;align-items:center;gap:12px;margin:0;font-size:13px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.75)}
 .h2{margin:0;font-size:clamp(38px,5.3vw,76px);line-height:.98;letter-spacing:-.04em;font-weight:500;max-width:18ch}
 .h2 .q{display:block;font-weight:300;color:rgba(239,237,235,.58)}
@@ -587,13 +588,22 @@ const wEls = words.map((w, i) => { const s = document.createElement('span'); s.c
 const conns = {}; document.querySelectorAll('[data-conn]').forEach((s) => { conns[s.dataset.conn] = s; });
 function offs(el, sec) { let x = 0, y = 0, n = el; while (n && n !== sec) { x += n.offsetLeft; y += n.offsetTop; n = n.offsetParent; } return { x, y, w: el.offsetWidth, h: el.offsetHeight }; }
 const P = (p) => p[0].toFixed(1) + ',' + p[1].toFixed(1);
+function inkOf(w, sec) { const o = offs(w, sec), er = w.getBoundingClientRect(), rg = document.createRange(); rg.selectNodeContents(w); const rr = rg.getBoundingClientRect(); const l = o.x + (rr.left - er.left); return { l, r: l + rr.width, y: o.y + o.h * .52 }; }
+function betweenWords(words, sec, gap) {
+  // a line that travels between the lever words, from the edge of one to the facing edge of the next, never through the letters
+  const k = words.map((w) => inkOf(w, sec)), pts = [];
+  for (let i = 0; i < k.length - 1; i++) {
+    const a = k[i], b = k[i + 1], right = (b.l + b.r) / 2 > (a.l + a.r) / 2;
+    const p0 = [right ? a.r + gap : a.l - gap, a.y], p1 = [right ? b.l - gap : b.r + gap, b.y];
+    if (!pts.length) pts.push(p0); pts.push(p1);
+  }
+  return 'M' + pts.map(P).join(' L');
+}
 function layout() {
   { const s = conns.levers, sec = s.parentElement, W = sec.clientWidth, H = sec.clientHeight; s.setAttribute('viewBox', `0 0 ${W} ${H}`);
-    const pts = [...sec.querySelectorAll('.lev .word')].map((w) => { const r = offs(w, sec); return [r.x + r.w / 2, r.y + r.h * 0.55]; });
-    const ext = (p, o, k) => [p[0] + (p[0] - o[0]) * k, p[1] + (p[1] - o[1]) * k];
     const [e, m] = s.querySelectorAll('path');
-    m.setAttribute('d', `M${P(pts[0])} L${P(pts[1])} L${P(pts[2])}`);
-    e.setAttribute('d', `M${P(ext(pts[0], pts[1], .7))} L${P(pts[0])} M${P(pts[2])} L${P(ext(pts[2], pts[1], .7))}`); }
+    m.setAttribute('d', betweenWords([...sec.querySelectorAll('.lev .word')], sec, Math.max(20, W * .018)));
+    e.setAttribute('d', 'M0,0'); }
   { const s = conns.connect, sec = s.parentElement, W = sec.clientWidth, H = sec.clientHeight; s.setAttribute('viewBox', `0 0 ${W} ${H}`);
     // lines rise from the lower sides and meet behind the button, clear of every line of text
     const b = offs(document.getElementById('goBtn'), sec), px = b.x + b.w / 2, py = b.y + b.h / 2;

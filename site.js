@@ -14,6 +14,18 @@ function offs(el, sec) { let x = 0, y = 0, n = el; while (n && n !== sec) { x +=
 const P = (p) => p[0].toFixed(1) + ',' + p[1].toFixed(1);
 const draw = (svg, p) => $$('path', svg).forEach((path) => { path.style.strokeDashoffset = String(1 - p); });
 
+function inkOf(w, sec) { const o = offs(w, sec), er = w.getBoundingClientRect(), rg = document.createRange(); rg.selectNodeContents(w); const rr = rg.getBoundingClientRect(); const l = o.x + (rr.left - er.left); return { l, r: l + rr.width, y: o.y + o.h * .52 }; }
+function betweenWords(words, sec, gap) {
+  // a line that travels between the lever words, from the edge of one to the facing edge of the next, never through the letters
+  const k = words.map((w) => inkOf(w, sec)), pts = [];
+  for (let i = 0; i < k.length - 1; i++) {
+    const a = k[i], b = k[i + 1], right = (b.l + b.r) / 2 > (a.l + a.r) / 2;
+    const p0 = [right ? a.r + gap : a.l - gap, a.y], p1 = [right ? b.l - gap : b.r + gap, b.y];
+    if (!pts.length) pts.push(p0); pts.push(p1);
+  }
+  return 'M' + pts.map(P).join(' L');
+}
+
 /* connector geometry */
 const conns = $$('svg.conn[data-geo]');
 /* audience word: fit it to the content width and give the section copy room above it */
@@ -32,10 +44,8 @@ function layout() {
     s.setAttribute('viewBox', `0 0 ${W} ${H}`);
     if (g === 'diag') { const cx = W * (+s.dataset.x || .86); ps[0].setAttribute('d', `M${cx - K * H / 2},0 L${cx + K * H / 2},${H}`); }
     if (g === 'thru') {
-      const pts = $$(s.dataset.sel, sec).map((w) => { const r = offs(w, sec); return [r.x + r.w / 2, r.y + r.h * .55]; });
-      const ext = (p, o, k) => [p[0] + (p[0] - o[0]) * k, p[1] + (p[1] - o[1]) * k];
-      ps[1].setAttribute('d', 'M' + pts.map(P).join(' L'));
-      ps[0].setAttribute('d', `M${P(ext(pts[0], pts[1], .7))} L${P(pts[0])} M${P(pts[pts.length - 1])} L${P(ext(pts[pts.length - 1], pts[pts.length - 2], .7))}`);
+      ps[1].setAttribute('d', betweenWords($$(s.dataset.sel, sec), sec, Math.max(20, W * .018)));
+      ps[0].setAttribute('d', 'M0,0');
     }
     if (g === 'converge') {
       // lines rise from the lower sides and meet behind the button, clear of every line of text
