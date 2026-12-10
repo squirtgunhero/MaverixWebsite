@@ -173,7 +173,6 @@ h1 .q{font-weight:300;color:rgba(239,237,235,.58)}
 @media (prefers-reduced-motion:reduce){.mask > span{transform:none}}
 </style>
 <section class="band about" id="about" data-io>
-  <svg class="conn" data-conn="about" aria-hidden="true"><path pathLength="1"/></svg>
   <div class="inner">
     <p class="label">About</p>
     <h2 class="h2 wide" style="margin-top:28px;max-width:1260px"><span class="mask"><span>MAVERIX is a growth advisory firm</span></span><span class="mask"><span class="q">for real estate brokerages, proptech companies, industry service providers, and firms ready to scale.</span></span></h2>
@@ -590,8 +589,6 @@ const conns = {}; document.querySelectorAll('[data-conn]').forEach((s) => { conn
 function offs(el, sec) { let x = 0, y = 0, n = el; while (n && n !== sec) { x += n.offsetLeft; y += n.offsetTop; n = n.offsetParent; } return { x, y, w: el.offsetWidth, h: el.offsetHeight }; }
 const P = (p) => p[0].toFixed(1) + ',' + p[1].toFixed(1);
 function layout() {
-  { const s = conns.about, sec = s.parentElement, W = sec.clientWidth, H = sec.clientHeight, cx = W * 0.86;
-    s.setAttribute('viewBox', `0 0 ${W} ${H}`); s.querySelector('path').setAttribute('d', `M${cx - K * H / 2},0 L${cx + K * H / 2},${H}`); }
   { const s = conns.levers, sec = s.parentElement, W = sec.clientWidth, H = sec.clientHeight; s.setAttribute('viewBox', `0 0 ${W} ${H}`);
     const pts = [...sec.querySelectorAll('.lev .word')].map((w) => { const r = offs(w, sec); return [r.x + r.w / 2, r.y + r.h * 0.55]; });
     const ext = (p, o, k) => [p[0] + (p[0] - o[0]) * k, p[1] + (p[1] - o[1]) * k];
@@ -614,7 +611,7 @@ const split = document.getElementById('split'), seam = document.getElementById('
 const levFirst = document.querySelector('.lev'), levLast = [...document.querySelectorAll('.lev')].pop();
 const live = new Set();
 const vio = new IntersectionObserver((es) => { es.forEach((e) => { e.isIntersecting ? live.add(e.target) : live.delete(e.target); }); requestAnimationFrame(update); }, { rootMargin: '25% 0px' });
-[conns.about.parentElement, conns.levers.parentElement, conns.connect.parentElement, split, quote].forEach((el) => vio.observe(el));
+[conns.levers.parentElement, conns.connect.parentElement, split, quote].forEach((el) => vio.observe(el));
 let splitBox = null;
 function measureSplit() { splitBox = { W: split.clientWidth, H: split.clientHeight, yb: split.children[2].offsetTop, wide: innerWidth > 820 }; }
 const last = {}, setS = (el, prop, v) => { if (el.style[prop] !== v) el.style[prop] = v; };
@@ -624,14 +621,12 @@ function update() {
   const vh = innerHeight, still = rm.matches;
   const on = (el) => live.has(el);
   // read
-  const rA = on(conns.about.parentElement) ? conns.about.parentElement.getBoundingClientRect() : null;
   const rL = on(conns.levers.parentElement) ? [levFirst.getBoundingClientRect(), levLast.getBoundingClientRect()] : null;
   const rC = on(conns.connect.parentElement) ? conns.connect.parentElement.getBoundingClientRect() : null;
   const rS = on(split) ? split.getBoundingClientRect() : null;
   const rQ = on(quote) ? quote.getBoundingClientRect() : null;
   // write
   const sc = scrollY > 40; if (sc !== wasScrolled) { header.classList.toggle('scrolled', sc); wasScrolled = sc; }
-  if (rA) drawOnce('a', conns.about, still ? 1 : eIO((vh * .95 - rA.top) / (rA.height * .9)));
   if (rL) drawOnce('l', conns.levers, still ? 1 : cl((vh * .72 - rL[0].top) / (rL[1].bottom - rL[0].top)));
   if (rC) drawOnce('c', conns.connect, still ? 1 : eIO((vh - rC.top) / (rC.height * .7)));
   if (rS && splitBox) {

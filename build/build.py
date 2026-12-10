@@ -70,7 +70,6 @@ exec(open(os.path.join(OUT, 'seo.py')).read())
 
 def hero(label, a, b, lead, body, cta, href='connect.html'):
     return f'''<section class="pageHero" data-io>
-  <svg class="conn" data-geo="meet" data-draw="load" aria-hidden="true"><path pathLength="1"/><path pathLength="1" style="opacity:.7"/><path pathLength="1" style="opacity:.5"/></svg>
   <div class="inner">
     <p class="label rv">{label}</p>
     <h1><span class="mask"><span>{a}</span></span><span class="mask"><span class="q">{b}</span></span></h1>
@@ -103,9 +102,9 @@ def services(label, a, b, items):
   </div>
 </section>'''
 
-def points(label, a, b, items, after='', bg='var(--black)', diag=True):
+def points(label, a, b, items, after='', bg='var(--black)', diag=False):
     lis = ''.join(f'<li class="rv d{min(i, 3)}"><p>{t}</p></li>' for i, t in enumerate(items))
-    line = '<svg class="conn" data-geo="diag" data-x=".9" aria-hidden="true"><path pathLength="1"/></svg>' if diag else ''
+    line = '' if diag else ''
     return f'''<section class="band" style="background:{bg}">
   {line}
   <div class="inner">
@@ -204,7 +203,6 @@ solutions_body = SOL_STYLE + hero('Solutions', 'You deserve better', 'than a tem
   </div></div></div>
 </section>
 <section class="band how">
-  <svg class="conn" data-geo="diag" data-x=".9" aria-hidden="true"><path pathLength="1"/></svg>
   <div class="inner">
     <div class="stackHead rv"><p class="label">How we work</p><h2 class="h2">We don&rsquo;t show up<span class="q">with preconceived ideas.</span></h2><p class="body">We start with curiosity about your business, and four questions.</p></div>
     <ol class="qs">
@@ -261,7 +259,6 @@ def audience(slug, word, sub_a, sub_b, hero_body, hero_cta, problem, svc, why, f
 
 # PropTech
 pt_problem = '''<section class="band problem">
-  <svg class="conn" data-geo="diag" data-x=".88" aria-hidden="true"><path pathLength="1"/></svg>
   <div class="inner">
     <p class="label rv">The problem</p>
     <p class="big rv d1">PropTech companies rarely fail because of the product. <b>They stall</b> when they can&rsquo;t reach the right people, misread how brokerages make decisions, or can&rsquo;t turn interest into scalable growth.</p>
@@ -304,7 +301,6 @@ bk_intro = '''<section class="band intro">
   </div>
 </section>'''
 bk_problem = '''<section class="band problem">
-  <svg class="conn" data-geo="diag" data-x=".88" aria-hidden="true"><path pathLength="1"/></svg>
   <div class="inner">
     <p class="label rv">The problem</p>
     <p class="big rv d1">Most brokerages aren&rsquo;t struggling because of one issue. <b>It&rsquo;s everything at once.</b></p>

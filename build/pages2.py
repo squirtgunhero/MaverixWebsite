@@ -67,7 +67,6 @@ about_body = ABOUT_STYLE + hero('About', 'MAVERIX helps leaders navigate certain
   </div>
 </section>
 <section class="band" style="background:var(--ox)">
-  <svg class="conn" data-geo="diag" data-x=".9" aria-hidden="true"><path pathLength="1"/></svg>
   <div class="inner">
     <div class="stackHead rv"><p class="label">What we believe</p><h2 class="h2">Six convictions.<span class="q">One way of working.</span></h2></div>
     <ul class="beliefs">{beliefs_html}</ul>
@@ -91,7 +90,6 @@ about_body = ABOUT_STYLE + hero('About', 'MAVERIX helps leaders navigate certain
   </div>
 </section>
 <section class="band" style="background:var(--black)">
-  <svg class="conn" data-geo="diag" data-x=".86" aria-hidden="true"><path pathLength="1"/></svg>
   <div class="inner">
     <div class="stackHead rv"><p class="label">Advisory board</p><h2 class="h2">The people<span class="q">we answer to.</span></h2></div>
     <ul class="board">{''.join(f'<li class="rv">{n}<span>Advisory board</span></li>' for n in ['York Baur', 'Jim Black', 'Matthew Ferrara', 'Pam O&rsquo;Connor', 'Tyler Thompson'])}</ul>
@@ -174,7 +172,6 @@ press_html = ''.join(f'<li class="rv"><a href="{u}"><span class="src">{s}</span>
 
 how_body = LIST_STYLE + hero('Insights', 'How we see it.', 'What&rsquo;s actually happening in the market.', 'What we&rsquo;re paying attention to, and what most people are getting wrong.', 'No fluff. No recycled ideas. Just what we&rsquo;ve seen work.', 'Read the blog', href='blog.html') + f'''
 <section class="band" style="background:var(--black)">
-  <svg class="conn" data-geo="diag" data-x=".9" aria-hidden="true"><path pathLength="1"/></svg>
   <div class="inner">
     <div class="stackHead rv" style="display:flex;justify-content:space-between;align-items:flex-end;gap:28px;flex-wrap:wrap"><div style="display:grid;gap:28px"><p class="label">Blog articles</p><h2 class="h2">If you know,<span class="q">you know.</span></h2></div><a class="arrow" href="blog.html">View all {ARW}</a></div>
     <ul class="posts">{''.join(row(*p) for p in POSTS[:5])}</ul>
@@ -237,7 +234,6 @@ ART_STYLE = '''<style>
 </style>'''
 article_body = ART_STYLE + f'''<div class="prog" id="prog" aria-hidden="true"></div>
 <header class="artHead" data-io>
-  <svg class="conn" data-geo="meet" data-draw="load" aria-hidden="true"><path pathLength="1"/><path pathLength="1" style="opacity:.7"/><path pathLength="1" style="opacity:.5"/></svg>
   <div class="inner">
     <p class="label rv"><a href="blog.html" style="text-decoration:none">Blog</a>&nbsp;&middot;&nbsp;Deep dive</p>
     <h1><span class="mask"><span>There is</span></span><span class="mask"><span class="q">no box.</span></span></h1>
@@ -300,7 +296,6 @@ fieldset.field{border:0;margin:0;padding:0}
 </style>'''
 connect_body = CONNECT_STYLE + hero('Connect', 'Ready to grow?', 'Let&rsquo;s start the conversation.', 'Tell us where you are and where you want to go. We&rsquo;ll tell you honestly whether we can help.', '', 'Start below', href='#form') + f'''
 <section class="band" id="form" style="background:var(--black)">
-  <svg class="conn" data-geo="diag" data-x=".93" aria-hidden="true"><path pathLength="1"/></svg>
   <div class="inner cgrid">
     <div id="formWrap">
       <div class="stackHead rv" style="margin-bottom:48px"><p class="label">Start here</p><h2 class="h2">A few questions.<span class="q">Then a real conversation.</span></h2></div>
