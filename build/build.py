@@ -246,20 +246,18 @@ AUD_STYLE = '''<style>
 .why{background:var(--black)}
 .why .cta{margin-top:clamp(40px,5vw,72px)}
 .forYou .note{margin:clamp(40px,5vw,72px) 0 0;display:flex;gap:20px;align-items:center;font-size:clamp(18px,1.55vw,22px);color:rgba(239,237,235,.6)}
-/* the audience word: outlined, sized to the content width, sitting on the hero floor */
-.bigword{position:absolute;left:var(--pad);bottom:0;z-index:0;margin:0;font-weight:500;font-size:clamp(96px,21vw,300px);line-height:.8;letter-spacing:-.045em;white-space:nowrap;color:transparent;-webkit-text-stroke:1px rgba(217,106,113,.5);transform:translateY(12%);pointer-events:none;user-select:none}
-.pageHero:has(.bigword){padding-bottom:var(--floor,clamp(120px,18vw,260px))}
-.pageHero:has(.bigword) .cue{display:none}
+/* the audience word: engraved into the "who this is for" wall, solid and tone on tone, cropped by the bottom edge only */
+.bigword{position:absolute;left:var(--pad);bottom:0;z-index:0;margin:0;font-weight:500;font-size:clamp(96px,21vw,300px);line-height:.8;letter-spacing:-.045em;white-space:nowrap;color:transparent;background:radial-gradient(70% 120% at 35% 0%,rgba(239,237,235,.1),rgba(239,237,235,.03) 80%);-webkit-background-clip:text;background-clip:text;transform:translateY(16%);pointer-events:none;user-select:none}
+.engraved{padding-bottom:var(--floor,clamp(150px,20vw,300px))}
 .pageHero .inner{z-index:1}
 .pageHero h1{font-size:clamp(44px,7vw,104px);max-width:17ch}
-@media (max-width:820px){.bigword{-webkit-text-stroke-width:.75px}}
 </style>'''
 
 def audience(slug, word, sub_a, sub_b, hero_body, hero_cta, problem, svc, why, forYou, conn, extra_after_hero=''):
-    bw = f'<p class="bigword" aria-hidden="true">{word}</p>'
     h = hero('Who we serve &middot; ' + word, sub_a, sub_b, hero_body, '', hero_cta)
-    h = h.replace('<span class="cue"', bw + '<span class="cue"')
-    return AUD_STYLE + h + extra_after_hero + problem + services(*svc) + points(*why) + points(*forYou[:4], after=forYou[4], bg='var(--ox)', diag=False) + faq_html(slug + '.html') + connect(*conn)
+    fy = points(*forYou[:4], after=forYou[4], bg='var(--ox)', diag=False)
+    fy = fy.replace('<section class="band" style="background:var(--ox)">', f'<section class="band forYou engraved" style="background:var(--ox)">\n  <p class="bigword" aria-hidden="true">{word}</p>', 1)
+    return AUD_STYLE + h + extra_after_hero + problem + services(*svc) + points(*why) + fy + faq_html(slug + '.html') + connect(*conn)
 
 # PropTech
 pt_problem = '''<section class="band problem">

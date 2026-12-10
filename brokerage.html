@@ -51,13 +51,11 @@
 .why{background:var(--black)}
 .why .cta{margin-top:clamp(40px,5vw,72px)}
 .forYou .note{margin:clamp(40px,5vw,72px) 0 0;display:flex;gap:20px;align-items:center;font-size:clamp(18px,1.55vw,22px);color:rgba(239,237,235,.6)}
-/* the audience word: outlined, sized to the content width, sitting on the hero floor */
-.bigword{position:absolute;left:var(--pad);bottom:0;z-index:0;margin:0;font-weight:500;font-size:clamp(96px,21vw,300px);line-height:.8;letter-spacing:-.045em;white-space:nowrap;color:transparent;-webkit-text-stroke:1px rgba(217,106,113,.5);transform:translateY(12%);pointer-events:none;user-select:none}
-.pageHero:has(.bigword){padding-bottom:var(--floor,clamp(120px,18vw,260px))}
-.pageHero:has(.bigword) .cue{display:none}
+/* the audience word: engraved into the "who this is for" wall, solid and tone on tone, cropped by the bottom edge only */
+.bigword{position:absolute;left:var(--pad);bottom:0;z-index:0;margin:0;font-weight:500;font-size:clamp(96px,21vw,300px);line-height:.8;letter-spacing:-.045em;white-space:nowrap;color:transparent;background:radial-gradient(70% 120% at 35% 0%,rgba(239,237,235,.1),rgba(239,237,235,.03) 80%);-webkit-background-clip:text;background-clip:text;transform:translateY(16%);pointer-events:none;user-select:none}
+.engraved{padding-bottom:var(--floor,clamp(150px,20vw,300px))}
 .pageHero .inner{z-index:1}
 .pageHero h1{font-size:clamp(44px,7vw,104px);max-width:17ch}
-@media (max-width:820px){.bigword{-webkit-text-stroke-width:.75px}}
 </style><section class="pageHero" data-io>
   <svg class="conn" data-geo="meet" data-draw="load" aria-hidden="true"><path pathLength="1"/><path pathLength="1" style="opacity:.7"/><path pathLength="1" style="opacity:.5"/></svg>
   <div class="inner">
@@ -68,7 +66,7 @@
       <a class="btn" href="connect.html">Start the conversation <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a>
     </div>
   </div>
-  <p class="bigword" aria-hidden="true">Brokerage</p><span class="cue" aria-hidden="true"></span>
+  <span class="cue" aria-hidden="true"></span>
 </section><section class="band intro">
   <div class="inner">
     <p class="label rv">Our approach</p>
@@ -105,7 +103,8 @@
     <ol class="pts"><li class="rv d0"><p>Scaled brokerages across multiple markets.</p></li><li class="rv d1"><p>Improved profitability without disrupting growth.</p></li><li class="rv d2"><p>Implemented technology that actually drives results.</p></li><li class="rv d3"><p>Worked with leadership teams navigating real operational complexity.</p></li></ol>
     <p class="body rv" style="margin-top:clamp(32px,4vw,56px)">We help you prioritize what matters, then execute in a way that holds together. Not only growing the business, but running a better one.</p><div class="cta rv"><a class="btn" href="connect.html">Start the conversation <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a></div>
   </div>
-</section><section class="band" style="background:var(--ox)">
+</section><section class="band forYou engraved" style="background:var(--ox)">
+  <p class="bigword" aria-hidden="true">Brokerage</p>
   
   <div class="inner">
     <div class="stackHead rv"><p class="label">Who this is for</p><h2 class="h2 wide" style="max-width:24ch">This is for you if<span class="q">you know it could run better.</span></h2></div>
