@@ -59,50 +59,66 @@ function layoutTogether() {
   tg = { ls, merged, tx };
 }
 
-/* pinned "The idea" */
+/* pinned "The idea": the "more" lines fade and drift apart, then the answer lands */
 const idea = $('#idea');
-const BLUR = [3, 7, 13, 22], FADE = [.62, .4, .24, .12];
+const FADE = [.5, .3, .18, .08];
+const ideaEls = idea ? { noise: $$('[data-n]', idea), rule: $('.rule', idea), resolve: $('.resolve', idea) } : null;
+const tgEls = together ? { st: $$('.st', together), fin: $('.final', together) } : null;
+const split = $('#split'), seam = split && $('.seam', split);
+let splitBox = null;
+const connInfo = conns.filter((s) => s.dataset.draw !== 'load').map((s) => ({ s, sec: s.parentElement, items: s.dataset.geo === 'thru' ? $$(s.dataset.sel, s.parentElement) : null, last: -1 }));
 
+/* only sections on or near the screen do any work while scrolling */
+const live = new Set();
+const vio = new IntersectionObserver((es) => { es.forEach((e) => { e.isIntersecting ? live.add(e.target) : live.delete(e.target); }); requestAnimationFrame(update); }, { rootMargin: '25% 0px' });
+connInfo.forEach((c) => vio.observe(c.sec)); [idea, together, split].forEach((el) => el && vio.observe(el));
+
+const set = (el, prop, v) => { if (el.style[prop] !== v) el.style[prop] = v; };
+let wasScrolled = null;
 function update() {
-  const vh = innerHeight, still = rm.matches;
-  header.classList.toggle('scrolled', scrollY > 40);
-  conns.forEach((s) => {
-    if (s.dataset.draw === 'load') return;
-    const r = s.parentElement.getBoundingClientRect();
-    let p;
-    if (s.dataset.geo === 'thru') { const items = $$(s.dataset.sel, s.parentElement); const a = items[0].getBoundingClientRect(), b = items[items.length - 1].getBoundingClientRect(); p = cl((vh * .72 - a.top) / (b.bottom - a.top)); }
-    else p = eIO((vh * .95 - r.top) / (r.height * .8));
-    draw(s, still ? 1 : p);
+  const vh = innerHeight, still = rm.matches, y = scrollY;
+  // read phase: every measurement first, no style writes in between
+  const cr = connInfo.filter((c) => live.has(c.sec)).map((c) => c.items
+    ? { c, a: c.items[0].getBoundingClientRect(), b: c.items[c.items.length - 1].getBoundingClientRect() }
+    : { c, r: c.sec.getBoundingClientRect() });
+  const ir = idea && live.has(idea) ? idea.getBoundingClientRect() : null;
+  const tr = together && tg && live.has(together) ? together.getBoundingClientRect() : null;
+  const sr = split && live.has(split) ? split.getBoundingClientRect() : null;
+  // write phase
+  const sc = y > 40; if (sc !== wasScrolled) { header.classList.toggle('scrolled', sc); wasScrolled = sc; }
+  cr.forEach(({ c, a, b, r }) => {
+    let p = still ? 1 : a ? cl((vh * .72 - a.top) / (b.bottom - a.top)) : eIO((vh * .95 - r.top) / (r.height * .8));
+    p = Math.round(p * 500) / 500; if (p !== c.last) { c.last = p; draw(c.s, p); }
   });
-  if (idea) {
-    const r = idea.getBoundingClientRect(), p = still ? 1 : cl(-r.top / (r.height - vh)), small = innerWidth < 820 ? .5 : 1;
-    $$('[data-n]', idea).forEach((el, i) => { const d = cl((p - .06 - i * .1) / .28); el.style.filter = d > .001 ? `blur(${(BLUR[i] * small * d).toFixed(2)}px)` : 'none'; el.style.opacity = (1 - d * (1 - FADE[i])).toFixed(3); });
-    $('.rule', idea).style.transform = `scaleX(${eIO((p - .55) / .12)})`;
-    const o = eIO((p - .62) / .14), rs = $('.resolve', idea); rs.style.opacity = o.toFixed(3); rs.style.transform = `translateY(${(1 - o) * 24}px)`;
+  if (ir) {
+    const p = still ? 1 : cl(-ir.top / (ir.height - vh));
+    ideaEls.noise.forEach((el, i) => { const d = cl((p - .06 - i * .1) / .28); set(el, 'opacity', (1 - d * (1 - FADE[i])).toFixed(3)); set(el, 'transform', d > .001 ? `translate3d(${(d * (i + 1) * 10).toFixed(1)}px,0,0)` : 'none'); });
+    set(ideaEls.rule, 'transform', `scaleX(${eIO((p - .55) / .12).toFixed(3)})`);
+    const o = eIO((p - .62) / .14); set(ideaEls.resolve, 'opacity', o.toFixed(3)); set(ideaEls.resolve, 'transform', `translate3d(0,${((1 - o) * 24).toFixed(1)}px,0)`);
   }
-  if (together && tg) {
-    const r = together.getBoundingClientRect(), p = still ? 1 : cl(-r.top / (r.height - vh));
-    tg.ls.forEach((l, i) => { l.style.strokeDashoffset = String(1 - eIO((p - i * .08) / .45)); });
-    tg.tx.forEach((t, i) => { t.style.opacity = String(eIO((p - i * .08) / .15)); });
-    tg.merged.style.strokeDashoffset = String(1 - eIO((p - .55) / .2));
-    $$('.st', together).forEach((el, i) => { const o = eIO((p - .08 - i * .14) / .12); el.style.opacity = (.12 + .88 * o).toFixed(3); });
-    const f = eIO((p - .72) / .12), fin = $('.final', together); fin.style.opacity = f.toFixed(3); fin.style.transform = `translateY(${(1 - f) * 18}px)`;
+  if (tr) {
+    const p = still ? 1 : cl(-tr.top / (tr.height - vh));
+    tg.ls.forEach((l, i) => set(l, 'strokeDashoffset', (1 - eIO((p - i * .08) / .45)).toFixed(3)));
+    tg.tx.forEach((t, i) => set(t, 'opacity', eIO((p - i * .08) / .15).toFixed(3)));
+    set(tg.merged, 'strokeDashoffset', (1 - eIO((p - .55) / .2)).toFixed(3));
+    tgEls.st.forEach((el, i) => set(el, 'opacity', (.12 + .88 * eIO((p - .08 - i * .14) / .12)).toFixed(3)));
+    const f = eIO((p - .72) / .12); set(tgEls.fin, 'opacity', f.toFixed(3)); set(tgEls.fin, 'transform', `translate3d(0,${((1 - f) * 18).toFixed(1)}px,0)`);
   }
-  const split = $('#split');
-  if (split) {
-    const r = split.getBoundingClientRect(), p = still ? 1 : eIO((vh - r.top) / (vh * .85)), W = split.clientWidth, H = split.clientHeight, seam = $('.seam', split);
-    if (innerWidth > 820) { const off = K * H / 2 * p; seam.style.clipPath = `polygon(${W / 2 - off}px 0, 100% 0, 100% 100%, ${W / 2 + off}px 100%)`; }
-    else { const yb = $('.panel.r', split).offsetTop, s = W * .26 * p; seam.style.clipPath = `polygon(0 ${yb + s / 2}px, 100% ${yb - s / 2}px, 100% 100%, 0 100%)`; }
+  if (sr && splitBox) {
+    const p = still ? 1 : eIO((vh - sr.top) / (vh * .85)), { W, H, yb, wide } = splitBox;
+    if (wide) { const off = (K * H / 2 * p).toFixed(1); set(seam, 'clipPath', `polygon(${W / 2 - off}px 0, 100% 0, 100% 100%, ${W / 2 + +off}px 100%)`); }
+    else { const s2 = W * .26 * p; set(seam, 'clipPath', `polygon(0 ${(yb + s2 / 2).toFixed(1)}px, 100% ${(yb - s2 / 2).toFixed(1)}px, 100% 100%, 0 100%)`); }
   }
 }
+function measureSplit() { if (split) splitBox = { W: split.clientWidth, H: split.clientHeight, yb: $('.panel.r', split).offsetTop, wide: innerWidth > 820 }; }
 let ticking = false;
 addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(() => { ticking = false; update(); }); } }, { passive: true });
-let rzt; addEventListener('resize', () => { clearTimeout(rzt); rzt = setTimeout(() => { layout(); update(); }, 80); });
+let rzt; addEventListener('resize', () => { clearTimeout(rzt); rzt = setTimeout(() => { layout(); measureSplit(); update(); }, 80); });
 if (rm.addEventListener) rm.addEventListener('change', update);
-function boot() { layout(); update(); requestAnimationFrame(() => $$('svg.conn[data-draw=load] path').forEach((p) => { p.style.strokeDashoffset = '0'; })); }
+function boot() { layout(); measureSplit(); update(); requestAnimationFrame(() => $$('svg.conn[data-draw=load] path').forEach((p) => { p.style.strokeDashoffset = '0'; })); }
 boot();
-if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { layout(); update(); });
-addEventListener('load', () => { layout(); update(); });
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { layout(); measureSplit(); update(); });
+addEventListener('load', () => { layout(); measureSplit(); update(); });
 window.MVXsite = { update };
 }
 

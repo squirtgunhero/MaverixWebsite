@@ -38,7 +38,7 @@
 .pin{position:sticky;top:0;height:100vh;height:100svh;display:flex;align-items:center;padding:0 var(--pad);overflow:hidden}
 .pin .inner{width:100%}
 .noise{margin:clamp(24px,3vw,40px) 0 0;display:grid;gap:clamp(4px,.8vw,12px)}
-.noise span{display:block;font-weight:300;font-size:clamp(40px,min(8.6vw,10.4vh),132px);line-height:.96;letter-spacing:-.05em;color:var(--off);will-change:filter,opacity}
+.noise span{display:block;will-change:opacity,transform;font-weight:300;font-size:clamp(40px,min(8.6vw,10.4vh),132px);line-height:.96;letter-spacing:-.05em;color:var(--off);}
 .noise .first{font-weight:500;font-size:clamp(28px,min(5.3vw,7vh),76px);letter-spacing:-.04em;color:var(--white);margin-bottom:clamp(4px,1vw,16px)}
 .rule{display:block;height:2px;width:clamp(64px,8vw,120px);background:var(--crimson);margin:clamp(24px,4vh,48px) 0;transform-origin:left;transform:scaleX(0)}
 .js .resolve{opacity:0;transform:translateY(24px)}
@@ -69,8 +69,7 @@
 @media (max-width:820px){#together .pin{align-items:flex-end;padding-bottom:12vh}#together .col{max-width:none}}
 .how{background:var(--black)}
 .qs{list-style:none;margin:0;padding:0;counter-reset:q}
-.qs li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(16px,3vw,40px);align-items:baseline;padding:clamp(22px,2.4vw,34px) 0;border-top:1px solid rgba(239,237,235,.16)}
-.qs li::before{counter-increment:q;content:counter(q, decimal-leading-zero);font-size:14px;letter-spacing:.08em;color:#D96A71;font-variant-numeric:tabular-nums}
+.qs li{display:block;padding:clamp(22px,2.4vw,34px) 0;border-top:1px solid rgba(239,237,235,.16)}
 .qs p{margin:0;font-weight:300;font-size:clamp(26px,3.6vw,52px);line-height:1.06;letter-spacing:-.03em}
 .promise{display:flex;flex-wrap:wrap;gap:12px 40px;margin-top:clamp(40px,5vw,72px);padding-top:28px;border-top:1px solid rgba(239,237,235,.16)}
 .promise p{margin:0;font-size:clamp(18px,1.55vw,22px);font-weight:500}
@@ -110,7 +109,7 @@
   <svg class="conn" data-geo="thru" data-sel=".lv .word" aria-hidden="true"><path pathLength="1" style="stroke-width:1;opacity:.45"/><path pathLength="1" style="stroke-width:2"/></svg>
   <div class="inner">
     <div class="stackHead rv"><p class="label">The three levers</p><h2 class="h2">Three levers.<span class="q">Pulled together.</span></h2></div>
-<div class="lv" data-io><div class="wcell"><span class="k">01</span><p class="giant word">Access</p></div><div class="detail"><p class="lead">If you&rsquo;re not in the right rooms, it&rsquo;s really hard to have the right conversations.</p><p class="body">We help you navigate the industry landscape so you have the right conversations, with the right people, at the right time.</p></div></div><div class="lv flip" data-io><div class="wcell"><span class="k">02</span><p class="giant word">Strategy</p></div><div class="detail"><p class="lead">All companies have a strategy, but many lack clarity and focus.</p><p class="body">Unclear strategy creates confusion and delay. We cut through the noise to identify what matters most, then focus on what will move the needle.</p></div></div><div class="lv" data-io><div class="wcell"><span class="k">03</span><p class="giant word">Execution</p></div><div class="detail"><p class="lead">Ideas alone don&rsquo;t create growth. Execution does.</p><p class="body">Ideas are common. A good idea executed well is rare. We value creativity, but execution is our focus: building partnerships, implementing the plan, and building momentum.</p></div></div>
+<div class="lv" data-io><div class="wcell"><p class="giant word">Access</p></div><div class="detail"><p class="lead">If you&rsquo;re not in the right rooms, it&rsquo;s really hard to have the right conversations.</p><p class="body">We help you navigate the industry landscape so you have the right conversations, with the right people, at the right time.</p></div></div><div class="lv flip" data-io><div class="wcell"><p class="giant word">Strategy</p></div><div class="detail"><p class="lead">All companies have a strategy, but many lack clarity and focus.</p><p class="body">Unclear strategy creates confusion and delay. We cut through the noise to identify what matters most, then focus on what will move the needle.</p></div></div><div class="lv" data-io><div class="wcell"><p class="giant word">Execution</p></div><div class="detail"><p class="lead">Ideas alone don&rsquo;t create growth. Execution does.</p><p class="body">Ideas are common. A good idea executed well is rare. We value creativity, but execution is our focus: building partnerships, implementing the plan, and building momentum.</p></div></div>
   </div>
 </section>
 <section id="together" aria-label="How it comes together">

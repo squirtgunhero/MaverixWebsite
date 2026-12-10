@@ -95,7 +95,7 @@ def connect(a, b, lead, cta='Start the conversation'):
 </section>'''
 
 def services(label, a, b, items):
-    rows = ''.join(f'<li class="rv"><details><summary><span class="n">{i + 1:02d}</span><span class="t">{t}</span><span class="pm" aria-hidden="true"></span></summary><div class="a"><p>{d}</p></div></details></li>' for i, (t, d) in enumerate(items))
+    rows = ''.join(f'<li class="rv"><details><summary><span class="t">{t}</span><span class="pm" aria-hidden="true"></span></summary><div class="a"><p>{d}</p></div></details></li>' for i, (t, d) in enumerate(items))
     return f'''<section class="band" style="background:var(--ox)">
   <div class="inner">
     <div class="stackHead rv"><p class="label">{label}</p><h2 class="h2">{a}<span class="q">{b}</span></h2></div>
@@ -121,7 +121,7 @@ SOL_STYLE = '''<style>
 .pin{position:sticky;top:0;height:100vh;height:100svh;display:flex;align-items:center;padding:0 var(--pad);overflow:hidden}
 .pin .inner{width:100%}
 .noise{margin:clamp(24px,3vw,40px) 0 0;display:grid;gap:clamp(4px,.8vw,12px)}
-.noise span{display:block;font-weight:300;font-size:clamp(40px,min(8.6vw,10.4vh),132px);line-height:.96;letter-spacing:-.05em;color:var(--off);will-change:filter,opacity}
+.noise span{display:block;will-change:opacity,transform;font-weight:300;font-size:clamp(40px,min(8.6vw,10.4vh),132px);line-height:.96;letter-spacing:-.05em;color:var(--off);}
 .noise .first{font-weight:500;font-size:clamp(28px,min(5.3vw,7vh),76px);letter-spacing:-.04em;color:var(--white);margin-bottom:clamp(4px,1vw,16px)}
 .rule{display:block;height:2px;width:clamp(64px,8vw,120px);background:var(--crimson);margin:clamp(24px,4vh,48px) 0;transform-origin:left;transform:scaleX(0)}
 .js .resolve{opacity:0;transform:translateY(24px)}
@@ -152,8 +152,7 @@ SOL_STYLE = '''<style>
 @media (max-width:820px){#together .pin{align-items:flex-end;padding-bottom:12vh}#together .col{max-width:none}}
 .how{background:var(--black)}
 .qs{list-style:none;margin:0;padding:0;counter-reset:q}
-.qs li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(16px,3vw,40px);align-items:baseline;padding:clamp(22px,2.4vw,34px) 0;border-top:1px solid rgba(239,237,235,.16)}
-.qs li::before{counter-increment:q;content:counter(q, decimal-leading-zero);font-size:14px;letter-spacing:.08em;color:#D96A71;font-variant-numeric:tabular-nums}
+.qs li{display:block;padding:clamp(22px,2.4vw,34px) 0;border-top:1px solid rgba(239,237,235,.16)}
 .qs p{margin:0;font-weight:300;font-size:clamp(26px,3.6vw,52px);line-height:1.06;letter-spacing:-.03em}
 .promise{display:flex;flex-wrap:wrap;gap:12px 40px;margin-top:clamp(40px,5vw,72px);padding-top:28px;border-top:1px solid rgba(239,237,235,.16)}
 .promise p{margin:0;font-size:clamp(18px,1.55vw,22px);font-weight:500}
@@ -168,7 +167,7 @@ SOL_STYLE = '''<style>
 </style>'''
 
 def lever(n, word, sub, body, flip):
-    return f'''<div class="lv{' flip' if flip else ''}" data-io><div class="wcell"><span class="k">{n}</span><p class="giant word">{word}</p></div><div class="detail"><p class="lead">{sub}</p><p class="body">{body}</p></div></div>'''
+    return f'''<div class="lv{' flip' if flip else ''}" data-io><div class="wcell"><p class="giant word">{word}</p></div><div class="detail"><p class="lead">{sub}</p><p class="body">{body}</p></div></div>'''
 
 solutions_body = SOL_STYLE + hero('Solutions', 'You deserve better', 'than a templated solution.',
     'Every company is different. Every market is different. But the problems are the same.',
@@ -234,7 +233,6 @@ AUD_STYLE = '''<style>
 .problem .big{margin:clamp(28px,3vw,40px) 0 0;font-weight:300;font-size:clamp(30px,4.4vw,64px);line-height:1.06;letter-spacing:-.035em;max-width:24ch}
 .problem .big b{font-weight:500}
 .problem .stamp{margin:clamp(40px,6vw,88px) 0 0;display:flex;align-items:center;gap:20px;font-weight:500;font-size:clamp(22px,2.4vw,34px);letter-spacing:-.02em}
-.problem .stamp::before{content:"";width:clamp(40px,6vw,88px);height:2px;background:var(--crimson);flex:none}
 .pile{list-style:none;margin:clamp(32px,4vw,56px) 0 0;padding:0;display:grid}
 .pile li{font-weight:300;font-size:clamp(28px,4.4vw,64px);line-height:1.08;letter-spacing:-.035em;padding:clamp(10px,1.2vw,18px) 0;border-top:1px solid rgba(239,237,235,.14)}
 .pile li span{color:rgba(239,237,235,.45)}
@@ -248,7 +246,6 @@ AUD_STYLE = '''<style>
 .why{background:var(--black)}
 .why .cta{margin-top:clamp(40px,5vw,72px)}
 .forYou .note{margin:clamp(40px,5vw,72px) 0 0;display:flex;gap:20px;align-items:center;font-size:clamp(18px,1.55vw,22px);color:rgba(239,237,235,.6)}
-.forYou .note::before{content:"";width:40px;height:1.5px;background:var(--crimson);flex:none}
 .bigword{position:absolute;right:calc(-1 * var(--pad));bottom:-0.16em;margin:0;font-weight:500;font-size:clamp(120px,24vw,360px);line-height:.8;letter-spacing:-.06em;color:rgba(168,51,59,.14);pointer-events:none;white-space:nowrap}
 .pageHero .inner{z-index:1}
 .pageHero h1{font-size:clamp(44px,7vw,104px);max-width:17ch}
@@ -341,7 +338,7 @@ brokerage_body = audience('brokerage', 'Brokerage', 'Running a brokerage is one 
         'You&rsquo;re deciding across recruiting, operations, and technology without full alignment.',
         'You want to improve real profitability, not just top-line growth.',
         'You&rsquo;re preparing for expansion, acquisition, or long-term scale.'],
-        '<ol class="pts" style="margin-top:0" start="5"><li class="rv" style="counter-set:p 4"><p>You know the business could run better, but aren&rsquo;t sure where to start.</p></li></ol><p class="note rv">Not for brokerages looking for quick fixes or one-size-fits-all solutions.</p><p class="note rv" style="margin-top:20px"><a href="proptech.html" style="color:inherit;text-decoration-color:var(--crimson);text-underline-offset:5px">Building for brokerages? See how we work with proptech.</a></p>'),
+        '<ol class="pts" style="margin-top:0" start="5"><li class="rv"><p>You know the business could run better, but aren&rsquo;t sure where to start.</p></li></ol><p class="note rv">Not for brokerages looking for quick fixes or one-size-fits-all solutions.</p><p class="note rv" style="margin-top:20px"><a href="proptech.html" style="color:inherit;text-decoration-color:var(--crimson);text-underline-offset:5px">Building for brokerages? See how we work with proptech.</a></p>'),
     ('If you&rsquo;re serious about scaling,', 'not just experimenting, we should talk.', ''),
     extra_after_hero=bk_intro)
 

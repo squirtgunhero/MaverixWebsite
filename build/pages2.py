@@ -8,7 +8,6 @@ ABOUT_STYLE = '''<style>
 .operate .big{margin:28px 0 0;font-weight:300;font-size:clamp(30px,4.4vw,64px);line-height:1.06;letter-spacing:-.035em;max-width:26ch}
 .operate .big b{font-weight:500}
 .operate .nav2{margin:clamp(40px,5vw,72px) 0 0;display:flex;align-items:center;gap:20px;font-weight:500;font-size:clamp(24px,2.8vw,40px);letter-spacing:-.025em}
-.operate .nav2::before{content:"";width:clamp(40px,6vw,88px);height:2px;background:var(--crimson)}
 .beliefs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(28px,3.4vw,56px);margin:0;padding:0;list-style:none}
 .beliefs li{padding:clamp(28px,3vw,44px) 0;border-top:1px solid rgba(239,237,235,.16);display:grid;gap:14px;align-content:start}
 .beliefs .n{font-size:14px;letter-spacing:.08em;color:#D96A71;font-variant-numeric:tabular-nums}
@@ -56,7 +55,7 @@ BELIEFS = [
 ]
 def initials(n): return ''.join(w[0] for w in n.split()[:2])
 team_html = ''.join(f'<article class="person rv d{i % 3}" id="{n.lower().replace(' ', '-')}" tabindex="0"><span class="mono" aria-hidden="true">{initials(n)}</span><div><h3>{n}</h3><p class="role">{r}</p><p>{b}</p></div></article>' for i, (n, r, b) in enumerate(TEAM))
-beliefs_html = ''.join(f'<li class="rv d{i % 3}"><span class="n">{i + 1:02d}</span><h3>{t}</h3><p>{d}</p></li>' for i, (t, d) in enumerate(BELIEFS))
+beliefs_html = ''.join(f'<li class="rv d{i % 3}"><h3>{t}</h3><p>{d}</p></li>' for i, (t, d) in enumerate(BELIEFS))
 
 about_body = ABOUT_STYLE + hero('About', 'MAVERIX helps leaders navigate certain growth', 'in an uncertain world.',
     'Experience creates wisdom. Wisdom informs strategy.', 'MAVERIX is a growth advisory firm for real estate brokerages, proptech companies, and industry service providers, founded by Jeff Kennedy. We believe your strategy should be led by operators with real-world experience executing growth.', 'Meet the team', href='#team') + f'''
