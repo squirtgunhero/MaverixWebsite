@@ -20,6 +20,8 @@ a{color:inherit}
 .nav a[aria-current=page]::after{content:"";position:absolute;left:0;right:0;bottom:4px;height:1.5px;background:var(--crimson)}
 .nav .cta{color:var(--white);border:1px solid rgba(239,237,235,.4);border-radius:999px;padding:10px 20px;transition:background .3s,color .3s,border-color .3s}
 .nav .cta:hover{background:var(--off);color:var(--ox);border-color:var(--off)}
+.nav .cta[aria-current=page]::after{content:none}
+.nav .cta[aria-current=page]{background:rgba(239,237,235,.14);border-color:rgba(239,237,235,.6)}
 @media (max-width:980px){.nav a:not(.cta){display:none}}
 /* mobile and tablet menu */
 .nav{margin-left:auto}
