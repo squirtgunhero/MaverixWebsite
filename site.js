@@ -38,9 +38,11 @@ function layout() {
       ps[0].setAttribute('d', `M${P(ext(pts[0], pts[1], .7))} L${P(pts[0])} M${P(pts[pts.length - 1])} L${P(ext(pts[pts.length - 1], pts[pts.length - 2], .7))}`);
     }
     if (g === 'converge') {
-      const b = offs($(s.dataset.target, sec), sec), px = b.x + b.w / 2, py = b.y + b.h / 2, sx = K * py;
-      ps[0].setAttribute('d', `M${px - sx},0 L${px},${py}`); ps[1].setAttribute('d', `M${px + sx},0 L${px},${py}`);
-      ps[2].setAttribute('d', `M${px - sx * 2.2},0 L${px - sx * .25},${py * .88}`); ps[3].setAttribute('d', `M${px + sx * 2.2},0 L${px + sx * .25},${py * .88}`);
+      // lines rise from the lower sides and meet behind the button, clear of every line of text
+      const b = offs($(s.dataset.target, sec), sec), px = b.x + b.w / 2, py = b.y + b.h / 2;
+      const W2 = W, H2 = H, yMax = H2 - 8;
+      const ray = (side, sl) => { const ex = side < 0 ? 0 : W2, dx = Math.abs(px - ex); let ey = py + dx * sl, x0 = ex; if (ey > yMax) { x0 = px + side * (yMax - py) / sl; ey = yMax; } return `M${x0.toFixed(1)},${ey.toFixed(1)} L${px.toFixed(1)},${py.toFixed(1)}`; };
+      ps[0].setAttribute('d', ray(-1, .3)); ps[1].setAttribute('d', ray(1, .3)); ps[2].setAttribute('d', ray(-1, .12)); ps[3].setAttribute('d', ray(1, .12));
     }
     if (g === 'meet') { // page hero: three lines arrive from different edges and meet at one point
       const mx = W * (W > 820 ? .74 : .7), my = H * (W > 820 ? .34 : .26);
