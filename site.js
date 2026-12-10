@@ -144,3 +144,16 @@ window.MVXsite = { update };
   addEventListener('keydown', (e) => { if (e.key === 'Escape' && !menu.hidden) { set(false); btn.focus(); } });
   matchMedia('(min-width: 981px)').addEventListener('change', (m) => { if (m.matches) set(false); });
 })();
+
+/* keep the last two words of every paragraph and heading together, in every browser */
+(() => {
+  const sel = 'p, li, h1, h2, h3, dd, blockquote, figcaption';
+  document.querySelectorAll(sel).forEach((el) => {
+    if (el.closest('nav, .btn, .chips, header')) return;
+    const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT); let last = null;
+    while (w.nextNode()) if (w.currentNode.textContent.trim()) last = w.currentNode;
+    if (!last) return;
+    const t = last.textContent, m = t.match(/^(.*\S)\s+(\S+\s*)$/s);
+    if (m && el.textContent.trim().split(/\s+/).length > 3) last.textContent = m[1] + ' ' + m[2];
+  });
+})();

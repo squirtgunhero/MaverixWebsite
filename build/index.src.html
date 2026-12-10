@@ -35,6 +35,10 @@ html,body{margin:0}
 body{background:var(--black);color:var(--white);font:400 17px/1.55 "Inter Tight",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 a{color:inherit}
 :focus-visible{outline:2px solid var(--off);outline-offset:4px;border-radius:4px}
+/* no single word left alone on the last line */
+h1,h2,h3,.h2,.giant,.big,.lead,blockquote,dt{text-wrap:balance}
+p,li,dd,figcaption,.t,.st,.final{text-wrap:pretty}
+div.cta{margin-top:clamp(28px,3vw,40px)}
 .label{display:flex;align-items:center;gap:12px;margin:0;font-size:13px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.75)}
 .h2{margin:0;font-size:clamp(38px,5.3vw,76px);line-height:.98;letter-spacing:-.04em;font-weight:500;max-width:18ch}
 .h2 .q{display:block;font-weight:300;color:rgba(239,237,235,.58)}
@@ -648,6 +652,19 @@ function update() {
   menu.addEventListener('click', (e) => { if (e.target.closest('a')) set(false); });
   addEventListener('keydown', (e) => { if (e.key === 'Escape' && !menu.hidden) { set(false); btn.focus(); } });
   matchMedia('(min-width: 981px)').addEventListener('change', (m) => { if (m.matches) set(false); });
+})();
+
+/* keep the last two words of every paragraph and heading together, in every browser */
+(() => {
+  const sel = 'p, li, h1, h2, h3, dd, blockquote, figcaption';
+  document.querySelectorAll(sel).forEach((el) => {
+    if (el.closest('nav, .btn, .chips, header')) return;
+    const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT); let last = null;
+    while (w.nextNode()) if (w.currentNode.textContent.trim()) last = w.currentNode;
+    if (!last) return;
+    const t = last.textContent, m = t.match(/^(.*\S)\s+(\S+\s*)$/s);
+    if (m && el.textContent.trim().split(/\s+/).length > 3) last.textContent = m[1] + ' ' + m[2];
+  });
 })();
 
 let ticking = false;
