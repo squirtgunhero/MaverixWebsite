@@ -59,17 +59,18 @@
 @media (max-width:980px){.team{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:620px){.team{grid-template-columns:minmax(0,1fr)}.person{min-height:0}}
 .board{list-style:none;margin:0;padding:0;border-bottom:1px solid rgba(239,237,235,.16)}
-.board li{display:flex;justify-content:space-between;gap:16px;align-items:baseline;padding:clamp(16px,1.8vw,26px) 0;border-top:1px solid rgba(239,237,235,.16);font-weight:300;font-size:clamp(28px,4vw,58px);line-height:1.05;letter-spacing:-.03em}
+.board li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;align-items:baseline;padding:clamp(16px,1.8vw,26px) 0;border-top:1px solid rgba(239,237,235,.16);font-weight:300;font-size:clamp(28px,4vw,58px);line-height:1.05;letter-spacing:-.03em}
 .board li span{font-size:13px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:rgba(239,237,235,.5);white-space:nowrap}
 .record{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 clamp(20px,2.4vw,40px)}
 .record div{padding-top:24px;border-top:1px solid rgba(239,237,235,.2);display:grid;gap:12px;align-content:start}
-.record b{font-weight:300;font-size:clamp(44px,5.6vw,84px);line-height:.95;letter-spacing:-.045em;white-space:nowrap}
+.record b{font-weight:300;font-size:clamp(36px,5.6vw,84px);line-height:.95;letter-spacing:-.045em;white-space:nowrap;max-width:100%}
+@media (max-width:420px){.record b{font-size:clamp(32px,10vw,44px)}}
 .record span{font-size:15px;color:rgba(239,237,235,.7)}
 @media (max-width:980px){.record{grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 24px}}
 </style><section class="pageHero" data-io>
   <div class="inner">
     <p class="label rv">About</p>
-    <h1><span class="mask"><span>MAVERIX helps leaders navigate certain growth</span></span><span class="mask"><span class="q">in an uncertain world.</span></span></h1>
+    <h1><span class="mask"><span>MAVERIX helps leaders navigate certain growth</span></span> <span class="mask"><span class="q">in an uncertain world.</span></span></h1>
     <div class="heroFoot rv d3">
       <div style="display:grid;gap:16px;max-width:520px"><p class="lead">Experience creates wisdom. Wisdom informs strategy.</p><p class="body">MAVERIX is a growth advisory firm for real estate brokerages, proptech companies, and industry service providers, founded by Jeff Kennedy. We believe your strategy should be led by operators with real-world experience executing growth.</p></div>
       <a class="btn" href="#team">Meet the team <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a>
@@ -99,11 +100,11 @@
 <section class="band" style="background:var(--ox)">
   <div class="inner">
     <div class="stackHead rv"><p class="label">Track record</p><h2 class="h2">Built by people<span class="q">who have done it.</span></h2></div>
-    <div class="record">
-      <div class="rv"><b>~30</b><span>years at the intersection of brokerage and technology (Jeff Kennedy)</span></div>
-      <div class="rv d1"><b>135K</b><span>agents connected with technology companies in a former role (Jeff Kennedy)</span></div>
-      <div class="rv d2"><b>10</b><span>states in AcreTrader&rsquo;s brokerage footprint (Jeff Corbett)</span></div>
-      <div class="rv d3"><b>$2.7M+</b><span>annualized revenue in 14 months at Better Real Estate (Jeff Corbett)</span></div>
+    <div class="record" role="list">
+      <div class="rv" role="listitem"><b><span aria-hidden="true">~30</span><span class="sr">About 30</span></b><span>years at the intersection of brokerage and technology (Jeff Kennedy)</span></div>
+      <div class="rv d1" role="listitem"><b><span aria-hidden="true">135K</span><span class="sr">135,000</span></b><span>agents connected with technology companies in a former role (Jeff Kennedy)</span></div>
+      <div class="rv d2" role="listitem"><b>10</b><span>states in AcreTrader&rsquo;s brokerage footprint (Jeff Corbett)</span></div>
+      <div class="rv d3" role="listitem"><b><span aria-hidden="true">$2.7M+</span><span class="sr">More than $2.7 million</span></b><span>annualized revenue in 14 months at Better Real Estate (Jeff Corbett)</span></div>
     </div>
   </div>
 </section>

@@ -56,7 +56,7 @@
 </style><section class="pageHero" data-io>
   <div class="inner">
     <p class="label rv">Brand kit</p>
-    <h1><span class="mask"><span>Need our brand assets?</span></span><span class="mask"><span class="q">No problem.</span></span></h1>
+    <h1><span class="mask"><span>Need our brand assets?</span></span> <span class="mask"><span class="q">No problem.</span></span></h1>
     <div class="heroFoot rv d3">
       <div style="display:grid;gap:16px;max-width:520px"><p class="lead">The official MAVERIX logo suite and color palette, in one place.</p></div>
       <a class="btn" href="https://www.maverixadvisory.com/s/MAVERIX-Logo-Suite-2026.zip">Download the logos <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a>
@@ -82,11 +82,12 @@
 </section>
 <section class="band" style="background:var(--ox)">
   <div class="inner typeSpec">
-    <div class="rv"><p class="label">Type on this site</p><p class="big" style="margin:28px 0 0">Aa<span class="q">Aa</span></p></div>
+    <div class="rv"><p class="label">Type on this site</p><p class="big" style="margin:28px 0 0" aria-hidden="true">Aa<span class="q">Aa</span></p></div>
     <div class="rv d1" style="display:grid;gap:16px"><p class="lead">Inter Tight, in two weights: Medium 500 for the statement, Light 300 for the answer.</p><p class="body">Used across this website for headlines and body. It&rsquo;s a site choice, not part of the official brand kit.</p></div>
   </div>
 </section>
-<script>{document.querySelectorAll('#sw button').forEach(b=>b.addEventListener('click',async()=>{const c=b.querySelector('.cp');try{await navigator.clipboard.writeText(b.dataset.hex);c.textContent='Copied '+b.dataset.hex;}catch(e){c.textContent=b.dataset.hex;}setTimeout(()=>{c.textContent='Copy hex';},1800);}));}</script>
+<p class="sr" id="swMsg" role="status" aria-live="polite"></p>
+<script>{document.querySelectorAll('#sw button').forEach(b=>b.addEventListener('click',async()=>{const c=b.querySelector('.cp');try{await navigator.clipboard.writeText(b.dataset.hex);c.textContent='Copied '+b.dataset.hex;const m=document.getElementById('swMsg');if(m)m.textContent='Copied '+b.dataset.hex+' to the clipboard';}catch(e){c.textContent=b.dataset.hex;}setTimeout(()=>{c.textContent='Copy hex';},1800);}));}</script>
 <section class="band connect">
   <svg class="conn" data-geo="converge" data-target="#goBtn" aria-hidden="true"><path pathLength="1"/><path pathLength="1"/><path pathLength="1" style="opacity:.6"/><path pathLength="1" style="opacity:.6"/></svg>
   <div class="inner">

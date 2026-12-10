@@ -165,3 +165,9 @@ div.cta{margin-top:clamp(28px,3vw,40px)}
 @media (max-width:400px){.h2{font-size:clamp(30px,9.2vw,36px)!important}.pageHero h1{font-size:clamp(34px,10vw,40px)!important}.quote blockquote{font-size:clamp(28px,8.6vw,34px)!important}}
 /* focus ring stays visible on light sections */
 .intro :focus-visible,.operate :focus-visible,.quote :focus-visible{outline-color:var(--ox)}
+
+/* survive user text spacing (WCAG 1.4.12): reveal boxes clip only top and bottom, long words wrap, pinned scenes unpin when content outgrows the screen */
+.mask{overflow:visible;clip-path:inset(-0.2em -100vw 0 -100vw)}
+h1,h2,h3,p,li,dd,blockquote,.st,.final{overflow-wrap:break-word}
+.unpinned{height:auto!important}
+.unpinned .pin{position:relative;height:auto;min-height:100vh;padding-top:clamp(96px,12vw,160px);padding-bottom:clamp(96px,12vw,160px)}

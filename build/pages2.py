@@ -28,11 +28,12 @@ ABOUT_STYLE = '''<style>
 @media (max-width:980px){.team{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:620px){.team{grid-template-columns:minmax(0,1fr)}.person{min-height:0}}
 .board{list-style:none;margin:0;padding:0;border-bottom:1px solid rgba(239,237,235,.16)}
-.board li{display:flex;justify-content:space-between;gap:16px;align-items:baseline;padding:clamp(16px,1.8vw,26px) 0;border-top:1px solid rgba(239,237,235,.16);font-weight:300;font-size:clamp(28px,4vw,58px);line-height:1.05;letter-spacing:-.03em}
+.board li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;align-items:baseline;padding:clamp(16px,1.8vw,26px) 0;border-top:1px solid rgba(239,237,235,.16);font-weight:300;font-size:clamp(28px,4vw,58px);line-height:1.05;letter-spacing:-.03em}
 .board li span{font-size:13px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:rgba(239,237,235,.5);white-space:nowrap}
 .record{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 clamp(20px,2.4vw,40px)}
 .record div{padding-top:24px;border-top:1px solid rgba(239,237,235,.2);display:grid;gap:12px;align-content:start}
-.record b{font-weight:300;font-size:clamp(44px,5.6vw,84px);line-height:.95;letter-spacing:-.045em;white-space:nowrap}
+.record b{font-weight:300;font-size:clamp(36px,5.6vw,84px);line-height:.95;letter-spacing:-.045em;white-space:nowrap;max-width:100%}
+@media (max-width:420px){.record b{font-size:clamp(32px,10vw,44px)}}
 .record span{font-size:15px;color:rgba(239,237,235,.7)}
 @media (max-width:980px){.record{grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 24px}}
 </style>'''
@@ -81,11 +82,11 @@ about_body = ABOUT_STYLE + hero('About', 'MAVERIX helps leaders navigate certain
 <section class="band" style="background:var(--ox)">
   <div class="inner">
     <div class="stackHead rv"><p class="label">Track record</p><h2 class="h2">Built by people<span class="q">who have done it.</span></h2></div>
-    <div class="record">
-      <div class="rv"><b>~30</b><span>years at the intersection of brokerage and technology (Jeff Kennedy)</span></div>
-      <div class="rv d1"><b>135K</b><span>agents connected with technology companies in a former role (Jeff Kennedy)</span></div>
-      <div class="rv d2"><b>10</b><span>states in AcreTrader&rsquo;s brokerage footprint (Jeff Corbett)</span></div>
-      <div class="rv d3"><b>$2.7M+</b><span>annualized revenue in 14 months at Better Real Estate (Jeff Corbett)</span></div>
+    <div class="record" role="list">
+      <div class="rv" role="listitem"><b><span aria-hidden="true">~30</span><span class="sr">About 30</span></b><span>years at the intersection of brokerage and technology (Jeff Kennedy)</span></div>
+      <div class="rv d1" role="listitem"><b><span aria-hidden="true">135K</span><span class="sr">135,000</span></b><span>agents connected with technology companies in a former role (Jeff Kennedy)</span></div>
+      <div class="rv d2" role="listitem"><b>10</b><span>states in AcreTrader&rsquo;s brokerage footprint (Jeff Corbett)</span></div>
+      <div class="rv d3" role="listitem"><b><span aria-hidden="true">$2.7M+</span><span class="sr">More than $2.7 million</span></b><span>annualized revenue in 14 months at Better Real Estate (Jeff Corbett)</span></div>
     </div>
   </div>
 </section>
@@ -194,11 +195,12 @@ how_body = LIST_STYLE + hero('Insights', 'How we see it.', 'What&rsquo;s actuall
 blog_body = LIST_STYLE + hero('Blog', 'If you know,', 'you know.', 'Deep dives and hot takes from the MAVERIX team and friends.', '', 'Subscribe on LinkedIn', href='https://www.linkedin.com/company/maverix-advisory-group/posts/') + f'''
 <section class="band" style="background:var(--black)">
   <div class="inner">
+    <p class="sr" id="postsMsg" role="status" aria-live="polite"></p>
     <div class="chips" role="group" aria-label="Filter posts"><button type="button" aria-pressed="true" data-f="all">All</button><button type="button" aria-pressed="false" data-f="Deep Dive">Deep dives</button><button type="button" aria-pressed="false" data-f="Hot Take">Hot takes</button><button type="button" aria-pressed="false" data-f="Essay">Essays</button></div>
     <ul class="posts" id="posts">{''.join(row(*p) for p in POSTS)}</ul>
   </div>
 </section>
-<script>{{const bs=[...document.querySelectorAll('.chips button')],ps=[...document.querySelectorAll('#posts li')];bs.forEach(b=>b.addEventListener('click',()=>{{bs.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));const f=b.dataset.f;ps.forEach(p=>{{p.hidden=!(f==='all'||p.dataset.kind===f)}});}}));}}</script>
+<script>{{const bs=[...document.querySelectorAll('.chips button')],ps=[...document.querySelectorAll('#posts li')];bs.forEach(b=>b.addEventListener('click',()=>{{bs.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));const f=b.dataset.f;ps.forEach(p=>{{p.hidden=!(f==='all'||p.dataset.kind===f)}});const n=ps.filter(p=>!p.hidden).length,m=document.getElementById('postsMsg');if(m)m.textContent='Showing '+n+(n===1?' post':' posts');}}));}}</script>
 ''' + connect('Ready to grow?', 'Let&rsquo;s talk to see if we can help.', '')
 
 ART_STYLE = '''<style>
@@ -374,11 +376,12 @@ kit_body = KIT_STYLE + hero('Brand kit', 'Need our brand assets?', 'No problem.'
 </section>
 <section class="band" style="background:var(--ox)">
   <div class="inner typeSpec">
-    <div class="rv"><p class="label">Type on this site</p><p class="big" style="margin:28px 0 0">Aa<span class="q">Aa</span></p></div>
+    <div class="rv"><p class="label">Type on this site</p><p class="big" style="margin:28px 0 0" aria-hidden="true">Aa<span class="q">Aa</span></p></div>
     <div class="rv d1" style="display:grid;gap:16px"><p class="lead">Inter Tight, in two weights: Medium 500 for the statement, Light 300 for the answer.</p><p class="body">Used across this website for headlines and body. It&rsquo;s a site choice, not part of the official brand kit.</p></div>
   </div>
 </section>
-<script>{{document.querySelectorAll('#sw button').forEach(b=>b.addEventListener('click',async()=>{{const c=b.querySelector('.cp');try{{await navigator.clipboard.writeText(b.dataset.hex);c.textContent='Copied '+b.dataset.hex;}}catch(e){{c.textContent=b.dataset.hex;}}setTimeout(()=>{{c.textContent='Copy hex';}},1800);}}));}}</script>
+<p class="sr" id="swMsg" role="status" aria-live="polite"></p>
+<script>{{document.querySelectorAll('#sw button').forEach(b=>b.addEventListener('click',async()=>{{const c=b.querySelector('.cp');try{{await navigator.clipboard.writeText(b.dataset.hex);c.textContent='Copied '+b.dataset.hex;const m=document.getElementById('swMsg');if(m)m.textContent='Copied '+b.dataset.hex+' to the clipboard';}}catch(e){{c.textContent=b.dataset.hex;}}setTimeout(()=>{{c.textContent='Copy hex';}},1800);}}));}}</script>
 ''' + connect('Ready to grow?', 'Let&rsquo;s talk to see if we can help.', '')
 
 pages.update({

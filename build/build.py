@@ -74,7 +74,7 @@ def hero(label, a, b, lead, body, cta, href='connect.html', short=False):
     return f'''<section class="pageHero{' short' if short else ''}" data-io>
   <div class="inner">
     <p class="label rv">{label}</p>
-    <h1><span class="mask"><span>{a}</span></span><span class="mask"><span class="q">{b}</span></span></h1>
+    <h1><span class="mask"><span>{a}</span></span> <span class="mask"><span class="q">{b}</span></span></h1>
     <div class="heroFoot rv d3">
       <div style="display:grid;gap:16px;max-width:520px"><p class="lead">{lead}</p>{f'<p class="body">{body}</p>' if body else ''}</div>
       {btn}

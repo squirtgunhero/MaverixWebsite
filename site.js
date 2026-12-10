@@ -37,7 +37,16 @@ function fitBig() {
     hero.style.setProperty('--floor', Math.round(fs * .66 + (innerWidth > 820 ? 72 : 48)) + 'px');
   });
 }
+/* pinned scenes: if the content no longer fits the screen (big text settings, short landscape phones), let it scroll normally */
+function checkPins() {
+  $$('#idea, #together').forEach((sec) => {
+    sec.classList.remove('unpinned');
+    const pin = $('.pin', sec), inner = $('.inner', pin) || pin.firstElementChild;
+    if (inner && inner.scrollHeight > pin.clientHeight - 24) sec.classList.add('unpinned');
+  });
+}
 function layout() {
+  checkPins();
   fitBig();
   conns.forEach((s) => {
     const sec = s.parentElement, W = sec.clientWidth, H = sec.clientHeight, ps = $$('path', s), g = s.dataset.geo;
@@ -134,13 +143,13 @@ function update() {
     p = Math.round(p * 500) / 500; if (p !== c.last) { c.last = p; draw(c.s, p); }
   });
   if (ir) {
-    const p = still ? 1 : cl(-ir.top / (ir.height - vh));
+    const p = still || idea.classList.contains('unpinned') ? 1 : cl(-ir.top / (ir.height - vh));
     ideaEls.noise.forEach((el, i) => { const d = cl((p - .06 - i * .1) / .28); set(el, 'opacity', (1 - d * (1 - FADE[i])).toFixed(3)); set(el, 'transform', d > .001 ? `translate3d(${(d * (i + 1) * 10).toFixed(1)}px,0,0)` : 'none'); });
     set(ideaEls.rule, 'transform', `scaleX(${eIO((p - .55) / .12).toFixed(3)})`);
     const o = eIO((p - .62) / .14); set(ideaEls.resolve, 'opacity', o.toFixed(3)); set(ideaEls.resolve, 'transform', `translate3d(0,${((1 - o) * 24).toFixed(1)}px,0)`);
   }
   if (tr) {
-    const p = still ? 1 : cl(-tr.top / (tr.height - vh));
+    const p = still || together.classList.contains('unpinned') ? 1 : cl(-tr.top / (tr.height - vh));
     const lag = innerWidth > 820 ? .08 : 0;
     tg.ls.forEach((l, i) => set(l, 'strokeDashoffset', (1 - eIO((p - i * lag) / .45)).toFixed(3)));
     tg.tx.forEach((t, i) => set(t, 'opacity', eIO((p - i * lag) / .15).toFixed(3)));
