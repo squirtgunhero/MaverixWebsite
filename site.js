@@ -176,6 +176,10 @@ window.MVXsite = { update };
     while (w.nextNode()) if (w.currentNode.textContent.trim()) last = w.currentNode;
     if (!last) return;
     const t = last.textContent, m = t.match(/^(.*\S)\s+(\S+\s*)$/s);
-    if (m && el.textContent.trim().split(/\s+/).length > 3) last.textContent = m[1] + ' ' + m[2];
+    if (!m || el.textContent.trim().split(/\s+/).length < 4) return;
+    last.textContent = m[1] + '\u00A0' + m[2];
+    // never let the joined words run past the edge: undo if anything now overflows
+    const box = last.parentElement.closest('.mask') || el;
+    if (box.scrollWidth > box.clientWidth + 1) last.textContent = t;
   });
 })();

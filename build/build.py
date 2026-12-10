@@ -68,17 +68,19 @@ FOOTER = f'''<footer class="foot">
 
 exec(open(os.path.join(OUT, 'seo.py')).read())
 
-def hero(label, a, b, lead, body, cta, href='connect.html'):
-    return f'''<section class="pageHero" data-io>
+def hero(label, a, b, lead, body, cta, href='connect.html', short=False):
+    btn = f'<a class="btn" href="{href}">{cta} {ARW}</a>' if cta else ''
+    cue = '' if short else '<span class="cue" aria-hidden="true"></span>'
+    return f'''<section class="pageHero{' short' if short else ''}" data-io>
   <div class="inner">
     <p class="label rv">{label}</p>
     <h1><span class="mask"><span>{a}</span></span><span class="mask"><span class="q">{b}</span></span></h1>
     <div class="heroFoot rv d3">
       <div style="display:grid;gap:16px;max-width:520px"><p class="lead">{lead}</p>{f'<p class="body">{body}</p>' if body else ''}</div>
-      <a class="btn" href="{href}">{cta} {ARW}</a>
+      {btn}
     </div>
   </div>
-  <span class="cue" aria-hidden="true"></span>
+  {cue}
 </section>'''
 
 def connect(a, b, lead, cta='Start the conversation'):

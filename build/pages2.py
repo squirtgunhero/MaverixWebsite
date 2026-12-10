@@ -294,7 +294,7 @@ fieldset.field{border:0;margin:0;padding:0}
 .cgrid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(48px,7vw,120px)}
 @media (max-width:980px){.cgrid{grid-template-columns:minmax(0,1fr)}}
 </style>'''
-connect_body = CONNECT_STYLE + hero('Connect', 'Ready to grow?', 'Let&rsquo;s start the conversation.', 'Tell us where you are and where you want to go. We&rsquo;ll tell you honestly whether we can help.', '', 'Start below', href='#form') + f'''
+connect_body = CONNECT_STYLE + hero('Connect', 'Ready to grow?', 'Let&rsquo;s start the conversation.', 'Tell us where you are and where you want to go. We&rsquo;ll tell you honestly whether we can help.', '', '', short=True) + f'''
 <section class="band" id="form" style="background:var(--black)">
   <div class="inner cgrid">
     <div id="formWrap">
