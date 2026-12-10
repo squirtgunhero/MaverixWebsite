@@ -170,7 +170,8 @@ window.MVXsite = { update };
 (() => {
   const btn = document.querySelector('.menuBtn'), menu = document.getElementById('mnav');
   if (!btn || !menu) return;
-  const set = (open) => { btn.setAttribute('aria-expanded', String(open)); btn.querySelector('.sr').textContent = open ? 'Close menu' : 'Menu'; menu.hidden = !open; document.documentElement.classList.toggle('menuOpen', open); if (open) menu.querySelector('a').focus(); };
+  const behind = () => document.querySelectorAll('main, footer, .skip');
+  const set = (open) => { btn.setAttribute('aria-expanded', String(open)); btn.querySelector('.sr').textContent = open ? 'Close menu' : 'Menu'; menu.hidden = !open; document.documentElement.classList.toggle('menuOpen', open); behind().forEach((el) => { el.inert = open; }); if (open) menu.querySelector('a').focus(); };
   btn.addEventListener('click', () => set(btn.getAttribute('aria-expanded') !== 'true'));
   menu.addEventListener('click', (e) => { if (e.target.closest('a')) set(false); });
   addEventListener('keydown', (e) => { if (e.key === 'Escape' && !menu.hidden) { set(false); btn.focus(); } });

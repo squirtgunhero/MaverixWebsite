@@ -163,3 +163,5 @@ div.cta{margin-top:clamp(28px,3vw,40px)}
 @media (max-width:820px){.pageHero{min-height:0;padding-top:clamp(112px,30vw,140px);padding-bottom:56px}.pageHero h1{font-size:clamp(36px,10.4vw,56px)!important}}
 /* smallest phones: a size step so the last two words of a headline always fit together */
 @media (max-width:400px){.h2{font-size:clamp(30px,9.2vw,36px)!important}.pageHero h1{font-size:clamp(34px,10vw,40px)!important}.quote blockquote{font-size:clamp(28px,8.6vw,34px)!important}}
+/* focus ring stays visible on light sections */
+.intro :focus-visible,.operate :focus-visible,.quote :focus-visible{outline-color:var(--ox)}

@@ -354,7 +354,7 @@ KIT_STYLE = '''<style>
 .typeSpec .big .q{font-weight:300}
 @media (max-width:820px){.typeSpec{grid-template-columns:1fr}}
 </style>'''
-sw_html = ''.join(f'<button type="button" class="rv d{i % 4}" data-hex="{h}" aria-label="Copy {n} {h}"><span class="chip" style="background:{h}"></span><span class="info"><span class="nm">{n}</span><span class="hx">{h} &middot; RGB {r}, {g}, {b}</span><span class="cp">Copy hex</span></span></button>' for i, (n, h, (r, g, b)) in enumerate(SW))
+sw_html = ''.join(f'<button type="button" class="rv d{i % 4}" data-hex="{h}"><span class="sr">Copy </span><span class="chip" style="background:{h}"></span><span class="info"><span class="nm">{n}</span><span class="hx">{h} &middot; RGB {r}, {g}, {b}</span><span class="cp">Copy hex</span></span></button>' for i, (n, h, (r, g, b)) in enumerate(SW))
 kit_body = KIT_STYLE + hero('Brand kit', 'Need our brand assets?', 'No problem.', 'The official MAVERIX logo suite and color palette, in one place.', '', 'Download the logos', href=LIVE + '/s/MAVERIX-Logo-Suite-2026.zip') + f'''
 <section class="band" style="background:var(--black)">
   <div class="inner">

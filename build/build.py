@@ -176,7 +176,7 @@ solutions_body = SOL_STYLE + hero('Solutions', 'You deserve better', 'than a tem
 <section class="idea" id="idea" aria-label="The idea">
   <div class="pin"><div class="inner">
     <p class="label">The idea</p>
-    <p class="noise" aria-label="Most companies focus on more. More marketing. More conferences. More features. More.">
+    <p class="noise">
       <span class="first" aria-hidden="true">Most companies focus on more.</span>
       <span aria-hidden="true" data-n="1">More marketing.</span><span aria-hidden="true" data-n="2">More conferences.</span><span aria-hidden="true" data-n="3">More features.</span><span aria-hidden="true" data-n="4">More.</span>
     </p>
