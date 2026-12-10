@@ -8,6 +8,12 @@ ARW = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="
 LOGO = 'assets/maverix-wordmark-white.svg'
 e = html.escape
 
+def mnav(slug):
+    items = [('index.html', 'Home', 'home'), ('solutions.html', 'Solutions', 'solutions'), ('proptech.html', 'PropTech', 'proptech'), ('brokerage.html', 'Brokerage', 'brokerage'),
+             ('about.html', 'About', 'about'), ('how-we-see-it.html', 'How we see it', 'how-we-see-it'), ('connect.html', 'Connect', 'connect')]
+    lis = ''.join(f'<li><a href="{h}"{" aria-current=\"page\"" if s == slug else ""}>{t}</a></li>' for h, t, s in items)
+    return f'''<div class="mnav" id="mnav" hidden><nav aria-label="Menu"><ul>{lis}</ul></nav><div class="foot2"><p>Access. Strategy. Execution.</p><a class="btn" href="connect.html" style="align-self:flex-start">Start the conversation {ARW}</a></div></div>'''
+
 def shell(slug, title, search, body, fn=None):
     if fn in SEO: title = SEO[fn][1]
     nav = [('solutions.html', 'Solutions', 'solutions'), ('proptech.html', 'PropTech', 'proptech'), ('brokerage.html', 'Brokerage', 'brokerage'),
@@ -25,13 +31,16 @@ def shell(slug, title, search, body, fn=None):
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="site.css">
+<script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top" id="top">
   <a class="logo" href="index.html" aria-label="MAVERIX home"><img src="{LOGO}" alt="MAVERIX"></a>
   <nav class="nav" aria-label="Main">{links}<a class="cta" href="connect.html"{" aria-current=\"page\"" if slug == "connect" else ""}>Connect</a></nav>
+  <button class="menuBtn" type="button" aria-expanded="false" aria-controls="mnav"><i></i><i></i><span class="sr">Menu</span></button>
 </header>
+{mnav(slug)}
 <main id="main">
 {body}
 </main>
@@ -73,7 +82,7 @@ def hero(label, a, b, lead, body, cta, href='connect.html'):
   <span class="cue" aria-hidden="true"></span>
 </section>'''
 
-def connect(a, b, lead, cta='Connect with MAVERIX'):
+def connect(a, b, lead, cta='Start the conversation'):
     return f'''<section class="band connect">
   <svg class="conn" data-geo="converge" data-target="#goBtn" aria-hidden="true"><path pathLength="1"/><path pathLength="1"/><path pathLength="1" style="opacity:.6"/><path pathLength="1" style="opacity:.6"/></svg>
   <div class="inner">
@@ -108,14 +117,14 @@ def points(label, a, b, items, after='', bg='var(--black)', diag=True):
 
 # ---------------------------------------------------------------- Solutions
 SOL_STYLE = '''<style>
-.idea{position:relative;height:300vh;background:var(--black)}
+.idea{position:relative;height:220vh;background:var(--black)}
 .pin{position:sticky;top:0;height:100vh;height:100svh;display:flex;align-items:center;padding:0 var(--pad);overflow:hidden}
 .pin .inner{width:100%}
 .noise{margin:clamp(24px,3vw,40px) 0 0;display:grid;gap:clamp(4px,.8vw,12px)}
 .noise span{display:block;font-weight:300;font-size:clamp(40px,min(8.6vw,10.4vh),132px);line-height:.96;letter-spacing:-.05em;color:var(--off);will-change:filter,opacity}
 .noise .first{font-weight:500;font-size:clamp(28px,min(5.3vw,7vh),76px);letter-spacing:-.04em;color:var(--white);margin-bottom:clamp(4px,1vw,16px)}
 .rule{display:block;height:2px;width:clamp(64px,8vw,120px);background:var(--crimson);margin:clamp(24px,4vh,48px) 0;transform-origin:left;transform:scaleX(0)}
-.resolve{opacity:0;transform:translateY(24px)}
+.js .resolve{opacity:0;transform:translateY(24px)}
 .resolve .body{margin-top:24px}
 .idea .h2{font-size:clamp(34px,min(5.3vw,7vh),76px);max-width:none}
 .lv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,460px);align-items:end;gap:24px 48px;padding:clamp(32px,3.4vw,52px) 0;border-top:1px solid rgba(239,237,235,.16)}
@@ -124,8 +133,8 @@ SOL_STYLE = '''<style>
 .lv .detail{display:grid;gap:14px;padding-bottom:clamp(0px,1.2vw,18px)}
 .lv.flip{grid-template-columns:minmax(0,460px) minmax(0,1fr)}
 .lv.flip .wcell{order:2;justify-self:end;text-align:right}
-.lv:not(.in) .word{opacity:0;transform:translateX(-6%)}
-.lv.flip:not(.in) .word{transform:translateX(6%)}
+.js .lv:not(.in) .word{opacity:0;transform:translateX(-6%)}
+.js .lv.flip:not(.in) .word{transform:translateX(6%)}
 @media (max-width:820px){.lv,.lv.flip{grid-template-columns:minmax(0,1fr)}.lv.flip .wcell{order:0;justify-self:start;text-align:left}}
 #together{position:relative;height:280vh;background:var(--ox)}
 #together .pin{align-items:center}
@@ -134,9 +143,12 @@ SOL_STYLE = '''<style>
 #together path[data-m]{stroke-width:3}
 #together text{fill:rgba(239,237,235,.7);font:500 12px "Inter Tight",sans-serif;letter-spacing:.12em;text-transform:uppercase;opacity:0}
 #together .col{position:relative;z-index:1;max-width:min(560px,46vw);display:grid;gap:clamp(16px,2vw,24px)}
-#together .st{margin:0;font-size:clamp(24px,2.8vw,40px);line-height:1.12;letter-spacing:-.025em;font-weight:300;opacity:.12}
+#together .st{margin:0;opacity:1}
+.js #together .st{font-size:clamp(24px,2.8vw,40px);line-height:1.12;letter-spacing:-.025em;font-weight:300;opacity:.12}
+#together .st{margin:0;font-size:clamp(24px,2.8vw,40px);line-height:1.12;letter-spacing:-.025em;font-weight:300}
 #together .st b{font-weight:500}
-#together .final{opacity:0;margin:clamp(8px,1.4vw,20px) 0 0;font-weight:500;font-size:clamp(34px,4.4vw,64px);line-height:1;letter-spacing:-.04em}
+#together .final{margin:clamp(8px,1.4vw,20px) 0 0;font-weight:500;font-size:clamp(34px,4.4vw,64px);line-height:1;letter-spacing:-.04em}
+.js #together .final{opacity:0}
 @media (max-width:820px){#together .pin{align-items:flex-end;padding-bottom:12vh}#together .col{max-width:none}}
 .how{background:var(--black)}
 .qs{list-style:none;margin:0;padding:0;counter-reset:q}
@@ -146,6 +158,13 @@ SOL_STYLE = '''<style>
 .promise{display:flex;flex-wrap:wrap;gap:12px 40px;margin-top:clamp(40px,5vw,72px);padding-top:28px;border-top:1px solid rgba(239,237,235,.16)}
 .promise p{margin:0;font-size:clamp(18px,1.55vw,22px);font-weight:500}
 .promise p:last-child{color:rgba(239,237,235,.6);font-weight:300}
+.routes{list-style:none;margin:clamp(40px,5vw,72px) 0 0;padding:0;border-bottom:1px solid rgba(239,237,235,.16)}
+.routes a{display:grid;grid-template-columns:200px minmax(0,1fr) auto;gap:16px clamp(24px,4vw,64px);align-items:baseline;padding:clamp(24px,2.8vw,40px) 0;border-top:1px solid rgba(239,237,235,.16);text-decoration:none;transition:padding .5s var(--ease)}
+.routes a:hover,.routes a:focus-visible{padding-left:clamp(12px,1.6vw,24px)}
+.routes .k{font-size:13px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:#D96A71}
+.routes .t{font-weight:300;font-size:clamp(26px,3.4vw,48px);line-height:1.08;letter-spacing:-.03em}
+.routes svg{width:clamp(22px,2.4vw,32px);height:clamp(22px,2.4vw,32px);color:var(--crimson);align-self:center}
+@media (max-width:820px){.routes a{grid-template-columns:minmax(0,1fr) auto}.routes .k{grid-column:1/-1}}
 </style>'''
 
 def lever(n, word, sub, body, flip):
@@ -198,12 +217,13 @@ solutions_body = SOL_STYLE + hero('Solutions', 'You deserve better', 'than a tem
     <div class="promise rv"><p>No unnecessary complexity. No drawn-out timelines.</p><p>Just clarity on the next steps.</p></div>
   </div>
 </section>
-<section class="band serve">
-  <div class="inner"><div class="stackHead rv" style="margin-bottom:clamp(56px,7vw,104px)"><p class="label">Who we serve</p><h2 class="h2 wide">Two kinds of companies.<span class="q">One standard of execution.</span></h2></div></div>
-  <div class="split" id="split">
-    <div class="seam" aria-hidden="true"></div>
-    <a class="panel l" href="proptech.html"><p class="for">For</p><p class="giantB">PropTech</p><p class="lead">PropTech companies looking to scale distribution, partnerships, and revenue.</p><span class="arrow" style="align-self:flex-start">PropTech services ''' + ARW + '''</span></a>
-    <a class="panel r" href="brokerage.html"><p class="for">For</p><p class="giantB">Brokerage</p><p class="lead">Brokerages looking to grow with structure, improve performance, and scale without drag.</p><span class="arrow" style="align-self:flex-start">Brokerage services ''' + ARW + '''</span></a>
+<section class="band" style="background:var(--ox)">
+  <div class="inner">
+    <div class="stackHead rv"><p class="label">Who we serve</p><h2 class="h2 wide">Two kinds of companies.<span class="q">One standard of execution.</span></h2></div>
+    <ul class="routes">
+      <li class="rv"><a href="proptech.html"><span class="k">For PropTech</span><span class="t">Scale distribution, partnerships, and revenue.</span>''' + ARW + '''</a></li>
+      <li class="rv d1"><a href="brokerage.html"><span class="k">For Brokerages</span><span class="t">Grow with structure and scale without drag.</span>''' + ARW + '''</a></li>
+    </ul>
   </div>
 </section>
 ''' + connect('Ready to grow?', 'Let&rsquo;s talk to see if we can help.', '')
@@ -232,6 +252,7 @@ AUD_STYLE = '''<style>
 .bigword{position:absolute;right:calc(-1 * var(--pad));bottom:-0.16em;margin:0;font-weight:500;font-size:clamp(120px,24vw,360px);line-height:.8;letter-spacing:-.06em;color:rgba(168,51,59,.14);pointer-events:none;white-space:nowrap}
 .pageHero .inner{z-index:1}
 .pageHero h1{font-size:clamp(44px,7vw,104px);max-width:17ch}
+@media (max-width:820px){.bigword{display:none}}
 </style>'''
 
 def audience(slug, word, sub_a, sub_b, hero_body, hero_cta, problem, svc, why, forYou, conn, extra_after_hero=''):
@@ -250,7 +271,7 @@ pt_problem = '''<section class="band problem">
   </div>
 </section>'''
 proptech_body = audience('proptech', 'PropTech', 'You&rsquo;ve built something that works.', 'Now you need to scale it.',
-    'Sustainable growth needs access, strategy, and execution working together.', 'Work with MAVERIX',
+    'Sustainable growth needs access, strategy, and execution working together.', 'Start the conversation',
     pt_problem,
     ('How we can help', 'Our services.', 'Built for scaling into real estate.', [
         ('Enterprise sales &amp; brokerage access', 'Opening the right doors, building key relationships, and turning conversations into deals.'),
@@ -263,7 +284,7 @@ proptech_body = audience('proptech', 'PropTech', 'You&rsquo;ve built something t
         'We&rsquo;ve built brokerage relationships on mutual trust and value.',
         'We create partnerships that open new paths to distribution.',
         'We know what closes deals, and what doesn&rsquo;t.'],
-        f'<div class="cta rv"><a class="btn" href="connect.html">Let&rsquo;s get started {ARW}</a></div>'),
+        f'<div class="cta rv"><a class="btn" href="connect.html">Start the conversation {ARW}</a></div>'),
     ('Who this is for', 'We focus on situations where', 'the stakes are real.', [
         'You&rsquo;re trying to break into brokerages, or grow within them.',
         'Your product works, but distribution and adoption have stalled.',
@@ -300,7 +321,7 @@ bk_problem = '''<section class="band problem">
   </div>
 </section>'''
 brokerage_body = audience('brokerage', 'Brokerage', 'Running a brokerage is one thing.', 'Scaling it is another.',
-    'Growth, profitability, operations, technology, and leadership have to work together, or the business starts to break. We help build the structure so your brokerage performs the way it should.', 'Let&rsquo;s get started',
+    'Growth, profitability, operations, technology, and leadership have to work together, or the business starts to break. We help build the structure so your brokerage performs the way it should.', 'Start the conversation',
     bk_problem,
     ('Our services', 'Where we focus.', 'Six ways we strengthen a brokerage.', [
         ('Strategic growth &amp; market expansion', 'Identifying where and how to expand, and what has to be in place for expansion to work in practice.'),
@@ -314,7 +335,7 @@ brokerage_body = audience('brokerage', 'Brokerage', 'Running a brokerage is one 
         'Improved profitability without disrupting growth.',
         'Implemented technology that actually drives results.',
         'Worked with leadership teams navigating real operational complexity.'],
-        f'<p class="body rv" style="margin-top:clamp(32px,4vw,56px)">We help you prioritize what matters, then execute in a way that holds together. Not only growing the business, but running a better one.</p><div class="cta rv"><a class="btn" href="connect.html">Let&rsquo;s get started {ARW}</a></div>'),
+        f'<p class="body rv" style="margin-top:clamp(32px,4vw,56px)">We help you prioritize what matters, then execute in a way that holds together. Not only growing the business, but running a better one.</p><div class="cta rv"><a class="btn" href="connect.html">Start the conversation {ARW}</a></div>'),
     ('Who this is for', 'This is for you if', 'you know it could run better.', [
         'You&rsquo;re growing, but performance isn&rsquo;t as consistent as it should be.',
         'You&rsquo;re deciding across recruiting, operations, and technology without full alignment.',

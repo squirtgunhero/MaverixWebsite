@@ -22,13 +22,16 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="site.css">
+<script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top" id="top">
   <a class="logo" href="index.html" aria-label="MAVERIX home"><img src="assets/maverix-wordmark-white.svg" alt="MAVERIX"></a>
   <nav class="nav" aria-label="Main"><a href="solutions.html">Solutions</a><a href="proptech.html">PropTech</a><a href="brokerage.html">Brokerage</a><a href="about.html">About</a><a href="how-we-see-it.html" aria-current="page">How we see it</a><a class="cta" href="connect.html">Connect</a></nav>
+  <button class="menuBtn" type="button" aria-expanded="false" aria-controls="mnav"><i></i><i></i><span class="sr">Menu</span></button>
 </header>
+<div class="mnav" id="mnav" hidden><nav aria-label="Menu"><ul><li><a href="index.html">Home</a></li><li><a href="solutions.html">Solutions</a></li><li><a href="proptech.html">PropTech</a></li><li><a href="brokerage.html">Brokerage</a></li><li><a href="about.html">About</a></li><li><a href="how-we-see-it.html" aria-current="page">How we see it</a></li><li><a href="connect.html">Connect</a></li></ul></nav><div class="foot2"><p>Access. Strategy. Execution.</p><a class="btn" href="connect.html" style="align-self:flex-start">Start the conversation <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a></div></div>
 <main id="main">
 <style>
 .posts{list-style:none;margin:0;padding:0;border-bottom:1px solid rgba(239,237,235,.16)}
@@ -44,7 +47,10 @@
 .chips{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 clamp(28px,3vw,44px)}
 .chips button{min-height:44px;padding:0 20px;border-radius:999px;border:1px solid rgba(239,237,235,.3);background:transparent;color:rgba(255,255,255,.8);font:500 15px/1 "Inter Tight",sans-serif;cursor:pointer;transition:background .3s,color .3s,border-color .3s}
 .chips button[aria-pressed=true]{background:var(--off);color:var(--ox);border-color:var(--off)}
-.loop{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:1px;background:rgba(239,237,235,.14);border:1px solid rgba(239,237,235,.14)}
+.loop{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,160px),1fr));border-top:1px solid rgba(239,237,235,.14);border-left:1px solid rgba(239,237,235,.14)}
+.loop a{border-right:1px solid rgba(239,237,235,.14);border-bottom:1px solid rgba(239,237,235,.14)}
+@media (min-width:1100px){.loop{grid-template-columns:repeat(7,minmax(0,1fr))}}
+@media (max-width:620px){.loop{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .loop a{display:grid;gap:6px;align-content:space-between;min-height:150px;padding:22px;background:var(--ox);text-decoration:none;transition:background .4s}
 .loop a:hover,.loop a:focus-visible{background:var(--crimson)}
 .loop .mo{font-weight:300;font-size:clamp(28px,2.6vw,38px);letter-spacing:-.03em;line-height:1}
@@ -93,7 +99,7 @@
     <p class="label">Connect</p>
     <h2 class="big">Start the<span class="q">conversation.</span></h2>
     <p class="lead">Ready to grow? Let&rsquo;s talk to see if we can help.</p>
-    <div class="go"><a class="btn" id="goBtn" href="connect.html">Connect with MAVERIX <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a></div>
+    <div class="go"><a class="btn" id="goBtn" href="connect.html">Start the conversation <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a></div>
     <p class="tag">Access. Strategy. Execution.</p>
   </div>
 </section>

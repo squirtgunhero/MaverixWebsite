@@ -25,7 +25,7 @@ ABOUT_STYLE = '''<style>
 .person h3{margin:0;font-weight:500;font-size:clamp(22px,2vw,28px);letter-spacing:-.02em}
 .person .role{margin:4px 0 14px;font-size:13px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:#D96A71;transition:color .4s}
 .person:hover .role,.person:focus-within .role{color:rgba(255,255,255,.85)}
-.person p{margin:0;font-size:15px;line-height:1.55;color:rgba(239,237,235,.76)}
+.person p{margin:0;font-size:16px;line-height:1.55;color:rgba(239,237,235,.76)}
 @media (max-width:980px){.team{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:620px){.team{grid-template-columns:minmax(0,1fr)}.person{min-height:0}}
 .board{list-style:none;margin:0;padding:0;border-bottom:1px solid rgba(239,237,235,.16)}
@@ -138,7 +138,10 @@ LIST_STYLE = '''<style>
 .chips{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 clamp(28px,3vw,44px)}
 .chips button{min-height:44px;padding:0 20px;border-radius:999px;border:1px solid rgba(239,237,235,.3);background:transparent;color:rgba(255,255,255,.8);font:500 15px/1 "Inter Tight",sans-serif;cursor:pointer;transition:background .3s,color .3s,border-color .3s}
 .chips button[aria-pressed=true]{background:var(--off);color:var(--ox);border-color:var(--off)}
-.loop{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:1px;background:rgba(239,237,235,.14);border:1px solid rgba(239,237,235,.14)}
+.loop{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,160px),1fr));border-top:1px solid rgba(239,237,235,.14);border-left:1px solid rgba(239,237,235,.14)}
+.loop a{border-right:1px solid rgba(239,237,235,.14);border-bottom:1px solid rgba(239,237,235,.14)}
+@media (min-width:1100px){.loop{grid-template-columns:repeat(7,minmax(0,1fr))}}
+@media (max-width:620px){.loop{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .loop a{display:grid;gap:6px;align-content:space-between;min-height:150px;padding:22px;background:var(--ox);text-decoration:none;transition:background .4s}
 .loop a:hover,.loop a:focus-visible{background:var(--crimson)}
 .loop .mo{font-weight:300;font-size:clamp(28px,2.6vw,38px);letter-spacing:-.03em;line-height:1}
@@ -270,7 +273,7 @@ CONNECT_STYLE = '''<style>
 .cform{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px clamp(24px,3vw,48px)}
 .cform .full{grid-column:1/-1}
 .field{display:grid;gap:10px}
-.field label,.field legend{font-size:13px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:rgba(239,237,235,.7);padding:0}
+.field label,.field legend{font-size:14px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:rgba(239,237,235,.9);padding:0}
 .field input,.field textarea{width:100%;font:400 18px/1.4 "Inter Tight",sans-serif;color:var(--white);background:transparent;border:0;border-bottom:1px solid rgba(239,237,235,.3);padding:12px 0;border-radius:0;transition:border-color .3s}
 .field textarea{min-height:120px;resize:vertical}
 .field input:focus,.field textarea:focus{outline:none;border-bottom-color:var(--crimson)}
@@ -338,8 +341,8 @@ if(ok){{w.classList.add('sent');w.querySelector('.done').focus?.();}}}});}}</scr
 SW = [('Crimson', '#A8333B', (168, 51, 59)), ('Deep oxblood', '#290E0C', (41, 14, 12)), ('Warm off-white', '#EFEDEB', (239, 237, 235)), ('White', '#FFFFFF', (255, 255, 255)), ('Black', '#000000', (0, 0, 0))]
 KIT_STYLE = '''<style>
 .sw{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(12px,1.4vw,20px)}
-.sw button{display:grid;grid-template-rows:minmax(180px,22vw) auto;text-align:left;padding:0;border:1px solid rgba(239,237,235,.16);background:transparent;color:var(--white);cursor:pointer;font:inherit}
-.sw .chip{display:block}
+.sw button{display:grid;grid-template-rows:minmax(180px,22vw) auto;text-align:left;padding:0;border:1px solid rgba(239,237,235,.28);background:transparent;color:var(--white);cursor:pointer;font:inherit}
+.sw .chip{display:block;box-shadow:inset 0 -1px 0 rgba(239,237,235,.28)}
 .sw .info{display:grid;gap:6px;padding:18px}
 .sw .nm{font-weight:500;font-size:18px}
 .sw .hx{font-size:14px;color:rgba(239,237,235,.65);font-variant-numeric:tabular-nums}

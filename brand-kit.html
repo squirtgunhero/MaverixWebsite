@@ -22,18 +22,21 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="site.css">
+<script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top" id="top">
   <a class="logo" href="index.html" aria-label="MAVERIX home"><img src="assets/maverix-wordmark-white.svg" alt="MAVERIX"></a>
   <nav class="nav" aria-label="Main"><a href="solutions.html">Solutions</a><a href="proptech.html">PropTech</a><a href="brokerage.html">Brokerage</a><a href="about.html">About</a><a href="how-we-see-it.html">How we see it</a><a class="cta" href="connect.html">Connect</a></nav>
+  <button class="menuBtn" type="button" aria-expanded="false" aria-controls="mnav"><i></i><i></i><span class="sr">Menu</span></button>
 </header>
+<div class="mnav" id="mnav" hidden><nav aria-label="Menu"><ul><li><a href="index.html">Home</a></li><li><a href="solutions.html">Solutions</a></li><li><a href="proptech.html">PropTech</a></li><li><a href="brokerage.html">Brokerage</a></li><li><a href="about.html">About</a></li><li><a href="how-we-see-it.html">How we see it</a></li><li><a href="connect.html">Connect</a></li></ul></nav><div class="foot2"><p>Access. Strategy. Execution.</p><a class="btn" href="connect.html" style="align-self:flex-start">Start the conversation <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a></div></div>
 <main id="main">
 <style>
 .sw{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(12px,1.4vw,20px)}
-.sw button{display:grid;grid-template-rows:minmax(180px,22vw) auto;text-align:left;padding:0;border:1px solid rgba(239,237,235,.16);background:transparent;color:var(--white);cursor:pointer;font:inherit}
-.sw .chip{display:block}
+.sw button{display:grid;grid-template-rows:minmax(180px,22vw) auto;text-align:left;padding:0;border:1px solid rgba(239,237,235,.28);background:transparent;color:var(--white);cursor:pointer;font:inherit}
+.sw .chip{display:block;box-shadow:inset 0 -1px 0 rgba(239,237,235,.28)}
 .sw .info{display:grid;gap:6px;padding:18px}
 .sw .nm{font-weight:500;font-size:18px}
 .sw .hx{font-size:14px;color:rgba(239,237,235,.65);font-variant-numeric:tabular-nums}
@@ -91,7 +94,7 @@
     <p class="label">Connect</p>
     <h2 class="big">Start the<span class="q">conversation.</span></h2>
     
-    <div class="go"><a class="btn" id="goBtn" href="connect.html">Connect with MAVERIX <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a></div>
+    <div class="go"><a class="btn" id="goBtn" href="connect.html">Start the conversation <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a></div>
     <p class="tag">Access. Strategy. Execution.</p>
   </div>
 </section>

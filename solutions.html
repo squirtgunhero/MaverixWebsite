@@ -22,23 +22,26 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="site.css">
+<script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top" id="top">
   <a class="logo" href="index.html" aria-label="MAVERIX home"><img src="assets/maverix-wordmark-white.svg" alt="MAVERIX"></a>
   <nav class="nav" aria-label="Main"><a href="solutions.html" aria-current="page">Solutions</a><a href="proptech.html">PropTech</a><a href="brokerage.html">Brokerage</a><a href="about.html">About</a><a href="how-we-see-it.html">How we see it</a><a class="cta" href="connect.html">Connect</a></nav>
+  <button class="menuBtn" type="button" aria-expanded="false" aria-controls="mnav"><i></i><i></i><span class="sr">Menu</span></button>
 </header>
+<div class="mnav" id="mnav" hidden><nav aria-label="Menu"><ul><li><a href="index.html">Home</a></li><li><a href="solutions.html" aria-current="page">Solutions</a></li><li><a href="proptech.html">PropTech</a></li><li><a href="brokerage.html">Brokerage</a></li><li><a href="about.html">About</a></li><li><a href="how-we-see-it.html">How we see it</a></li><li><a href="connect.html">Connect</a></li></ul></nav><div class="foot2"><p>Access. Strategy. Execution.</p><a class="btn" href="connect.html" style="align-self:flex-start">Start the conversation <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a></div></div>
 <main id="main">
 <style>
-.idea{position:relative;height:300vh;background:var(--black)}
+.idea{position:relative;height:220vh;background:var(--black)}
 .pin{position:sticky;top:0;height:100vh;height:100svh;display:flex;align-items:center;padding:0 var(--pad);overflow:hidden}
 .pin .inner{width:100%}
 .noise{margin:clamp(24px,3vw,40px) 0 0;display:grid;gap:clamp(4px,.8vw,12px)}
 .noise span{display:block;font-weight:300;font-size:clamp(40px,min(8.6vw,10.4vh),132px);line-height:.96;letter-spacing:-.05em;color:var(--off);will-change:filter,opacity}
 .noise .first{font-weight:500;font-size:clamp(28px,min(5.3vw,7vh),76px);letter-spacing:-.04em;color:var(--white);margin-bottom:clamp(4px,1vw,16px)}
 .rule{display:block;height:2px;width:clamp(64px,8vw,120px);background:var(--crimson);margin:clamp(24px,4vh,48px) 0;transform-origin:left;transform:scaleX(0)}
-.resolve{opacity:0;transform:translateY(24px)}
+.js .resolve{opacity:0;transform:translateY(24px)}
 .resolve .body{margin-top:24px}
 .idea .h2{font-size:clamp(34px,min(5.3vw,7vh),76px);max-width:none}
 .lv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,460px);align-items:end;gap:24px 48px;padding:clamp(32px,3.4vw,52px) 0;border-top:1px solid rgba(239,237,235,.16)}
@@ -47,8 +50,8 @@
 .lv .detail{display:grid;gap:14px;padding-bottom:clamp(0px,1.2vw,18px)}
 .lv.flip{grid-template-columns:minmax(0,460px) minmax(0,1fr)}
 .lv.flip .wcell{order:2;justify-self:end;text-align:right}
-.lv:not(.in) .word{opacity:0;transform:translateX(-6%)}
-.lv.flip:not(.in) .word{transform:translateX(6%)}
+.js .lv:not(.in) .word{opacity:0;transform:translateX(-6%)}
+.js .lv.flip:not(.in) .word{transform:translateX(6%)}
 @media (max-width:820px){.lv,.lv.flip{grid-template-columns:minmax(0,1fr)}.lv.flip .wcell{order:0;justify-self:start;text-align:left}}
 #together{position:relative;height:280vh;background:var(--ox)}
 #together .pin{align-items:center}
@@ -57,9 +60,12 @@
 #together path[data-m]{stroke-width:3}
 #together text{fill:rgba(239,237,235,.7);font:500 12px "Inter Tight",sans-serif;letter-spacing:.12em;text-transform:uppercase;opacity:0}
 #together .col{position:relative;z-index:1;max-width:min(560px,46vw);display:grid;gap:clamp(16px,2vw,24px)}
-#together .st{margin:0;font-size:clamp(24px,2.8vw,40px);line-height:1.12;letter-spacing:-.025em;font-weight:300;opacity:.12}
+#together .st{margin:0;opacity:1}
+.js #together .st{font-size:clamp(24px,2.8vw,40px);line-height:1.12;letter-spacing:-.025em;font-weight:300;opacity:.12}
+#together .st{margin:0;font-size:clamp(24px,2.8vw,40px);line-height:1.12;letter-spacing:-.025em;font-weight:300}
 #together .st b{font-weight:500}
-#together .final{opacity:0;margin:clamp(8px,1.4vw,20px) 0 0;font-weight:500;font-size:clamp(34px,4.4vw,64px);line-height:1;letter-spacing:-.04em}
+#together .final{margin:clamp(8px,1.4vw,20px) 0 0;font-weight:500;font-size:clamp(34px,4.4vw,64px);line-height:1;letter-spacing:-.04em}
+.js #together .final{opacity:0}
 @media (max-width:820px){#together .pin{align-items:flex-end;padding-bottom:12vh}#together .col{max-width:none}}
 .how{background:var(--black)}
 .qs{list-style:none;margin:0;padding:0;counter-reset:q}
@@ -69,6 +75,13 @@
 .promise{display:flex;flex-wrap:wrap;gap:12px 40px;margin-top:clamp(40px,5vw,72px);padding-top:28px;border-top:1px solid rgba(239,237,235,.16)}
 .promise p{margin:0;font-size:clamp(18px,1.55vw,22px);font-weight:500}
 .promise p:last-child{color:rgba(239,237,235,.6);font-weight:300}
+.routes{list-style:none;margin:clamp(40px,5vw,72px) 0 0;padding:0;border-bottom:1px solid rgba(239,237,235,.16)}
+.routes a{display:grid;grid-template-columns:200px minmax(0,1fr) auto;gap:16px clamp(24px,4vw,64px);align-items:baseline;padding:clamp(24px,2.8vw,40px) 0;border-top:1px solid rgba(239,237,235,.16);text-decoration:none;transition:padding .5s var(--ease)}
+.routes a:hover,.routes a:focus-visible{padding-left:clamp(12px,1.6vw,24px)}
+.routes .k{font-size:13px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:#D96A71}
+.routes .t{font-weight:300;font-size:clamp(26px,3.4vw,48px);line-height:1.08;letter-spacing:-.03em}
+.routes svg{width:clamp(22px,2.4vw,32px);height:clamp(22px,2.4vw,32px);color:var(--crimson);align-self:center}
+@media (max-width:820px){.routes a{grid-template-columns:minmax(0,1fr) auto}.routes .k{grid-column:1/-1}}
 </style><section class="pageHero" data-io>
   <svg class="conn" data-geo="meet" data-draw="load" aria-hidden="true"><path pathLength="1"/><path pathLength="1" style="opacity:.7"/><path pathLength="1" style="opacity:.5"/></svg>
   <div class="inner">
@@ -123,12 +136,13 @@
     <div class="promise rv"><p>No unnecessary complexity. No drawn-out timelines.</p><p>Just clarity on the next steps.</p></div>
   </div>
 </section>
-<section class="band serve">
-  <div class="inner"><div class="stackHead rv" style="margin-bottom:clamp(56px,7vw,104px)"><p class="label">Who we serve</p><h2 class="h2 wide">Two kinds of companies.<span class="q">One standard of execution.</span></h2></div></div>
-  <div class="split" id="split">
-    <div class="seam" aria-hidden="true"></div>
-    <a class="panel l" href="proptech.html"><p class="for">For</p><p class="giantB">PropTech</p><p class="lead">PropTech companies looking to scale distribution, partnerships, and revenue.</p><span class="arrow" style="align-self:flex-start">PropTech services <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></span></a>
-    <a class="panel r" href="brokerage.html"><p class="for">For</p><p class="giantB">Brokerage</p><p class="lead">Brokerages looking to grow with structure, improve performance, and scale without drag.</p><span class="arrow" style="align-self:flex-start">Brokerage services <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></span></a>
+<section class="band" style="background:var(--ox)">
+  <div class="inner">
+    <div class="stackHead rv"><p class="label">Who we serve</p><h2 class="h2 wide">Two kinds of companies.<span class="q">One standard of execution.</span></h2></div>
+    <ul class="routes">
+      <li class="rv"><a href="proptech.html"><span class="k">For PropTech</span><span class="t">Scale distribution, partnerships, and revenue.</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a></li>
+      <li class="rv d1"><a href="brokerage.html"><span class="k">For Brokerages</span><span class="t">Grow with structure and scale without drag.</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a></li>
+    </ul>
   </div>
 </section>
 <section class="band connect">
@@ -137,7 +151,7 @@
     <p class="label">Connect</p>
     <h2 class="big">Ready to grow?<span class="q">Let&rsquo;s talk to see if we can help.</span></h2>
     
-    <div class="go"><a class="btn" id="goBtn" href="connect.html">Connect with MAVERIX <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a></div>
+    <div class="go"><a class="btn" id="goBtn" href="connect.html">Start the conversation <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a></div>
     <p class="tag">Access. Strategy. Execution.</p>
   </div>
 </section>
